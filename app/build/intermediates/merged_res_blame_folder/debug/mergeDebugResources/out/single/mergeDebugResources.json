@@ -68,10 +68,6 @@
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_ball_chip.xml"
     },
     {
-        "merged": "com.gullycricket.scorer.app-debug-3:/layout_activity_scorecard.xml.flat",
-        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_scorecard.xml"
-    },
-    {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\xml_file_paths.xml.flat",
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\xml\\file_paths.xml"
     },

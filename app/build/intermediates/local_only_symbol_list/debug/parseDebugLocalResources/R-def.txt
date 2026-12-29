@@ -2,9 +2,11 @@ R_DEF: Internal format may change without notice
 local
 color accent_boundary
 color accent_extra
+color accent_four
 color accent_neutral
 color accent_primary
 color accent_primary_dark
+color accent_six
 color accent_wicket
 color ball_dot
 color ball_extra
@@ -274,9 +276,10 @@ string share_scorecard
 string start_match
 string toggle_theme
 string undo
-style ScoreButtonBoundary
 style ScoreButtonExtra
+style ScoreButtonFour
 style ScoreButtonRun
+style ScoreButtonSix
 style ScoreButtonWicket
 style Theme.GullyCricket
 xml file_paths

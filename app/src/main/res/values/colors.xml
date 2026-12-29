@@ -13,6 +13,8 @@
     <color name="accent_primary">#047857</color>
     <color name="accent_primary_dark">#065F46</color>
     <color name="accent_boundary">#1D4ED8</color>
+    <color name="accent_four">#059669</color>
+    <color name="accent_six">#7C3AED</color>
     <color name="accent_extra">#D97706</color>
     <color name="accent_wicket">#DC2626</color>
     <color name="accent_neutral">#334155</color>

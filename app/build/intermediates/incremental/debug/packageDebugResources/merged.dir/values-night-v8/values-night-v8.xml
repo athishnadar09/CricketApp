@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_boundary">#3B82F6</color>
+    <color name="accent_extra">#F59E0B</color>
+    <color name="accent_four">#10B981</color>
+    <color name="accent_neutral">#475569</color>
+    <color name="accent_primary">#10B981</color>
+    <color name="accent_primary_dark">#059669</color>
+    <color name="accent_six">#8B5CF6</color>
+    <color name="accent_wicket">#EF4444</color>
+    <color name="ball_dot">#475569</color>
+    <color name="ball_extra">#F97316</color>
+    <color name="ball_four">#10B981</color>
+    <color name="ball_run">#334155</color>
+    <color name="ball_six">#8B5CF6</color>
+    <color name="ball_wicket">#EF4444</color>
+    <color name="bg_card">#1E293B</color>
+    <color name="bg_card_elevated">#334155</color>
+    <color name="bg_screen">#0B1120</color>
+    <color name="border_subtle">#475569</color>
+    <color name="broadcast_card_dark">#151F38</color>
+    <color name="broadcast_gold">#F59E0B</color>
+    <color name="broadcast_gold_light">#312E81</color>
+    <color name="broadcast_gold_text">#FDE047</color>
+    <color name="broadcast_navy_dark">#0A1128</color>
+    <color name="broadcast_navy_light">#2A3A5E</color>
+    <color name="broadcast_navy_mid">#1C2541</color>
+    <color name="broadcast_table_header">#10192D</color>
+    <color name="chip_free_hit">#FBBF24</color>
+    <color name="chip_free_hit_text">#0F172A</color>
+    <color name="text_muted">#64748B</color>
+    <color name="text_on_accent">#FFFFFF</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+</resources>

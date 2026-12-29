@@ -16,10 +16,6 @@
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\dialog_coin_toss.xml"
     },
     {
-        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_scorecard.xml",
-        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_scorecard.xml"
-    },
-    {
         "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_scoring.xml",
         "source": "com.gullycricket.scorer.app-main-5:/layout/activity_scoring.xml"
     },

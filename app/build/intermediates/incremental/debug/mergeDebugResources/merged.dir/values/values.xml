@@ -632,11 +632,13 @@
     <color name="abc_search_url_text_selected">@android:color/black</color>
     <color name="accent_boundary">#1D4ED8</color>
     <color name="accent_extra">#D97706</color>
+    <color name="accent_four">#059669</color>
     <color name="accent_material_dark">@color/material_deep_teal_200</color>
     <color name="accent_material_light">@color/material_deep_teal_500</color>
     <color name="accent_neutral">#334155</color>
     <color name="accent_primary">#047857</color>
     <color name="accent_primary_dark">#065F46</color>
+    <color name="accent_six">#7C3AED</color>
     <color name="accent_wicket">#DC2626</color>
     <color name="androidx_core_ripple_material_light">#1f000000</color>
     <color name="androidx_core_secondary_text_default_material_light">#8a000000</color>
@@ -5863,15 +5865,16 @@
         <item name="android:paddingLeft">@dimen/abc_action_bar_overflow_padding_start_material</item>
         <item name="android:paddingRight">@dimen/abc_action_bar_overflow_padding_end_material</item>
     </style>
-    <style name="ScoreButtonBoundary" parent="ScoreButtonRun">
-        <item name="android:textColor">@color/text_on_accent</item>
-        <item name="backgroundTint">@color/accent_boundary</item>
-        <item name="strokeWidth">0dp</item>
-    </style>
     <style name="ScoreButtonExtra" parent="ScoreButtonRun">
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/text_on_accent</item>
         <item name="backgroundTint">@color/accent_extra</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="ScoreButtonFour" parent="ScoreButtonRun">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="backgroundTint">@color/accent_four</item>
         <item name="strokeWidth">0dp</item>
     </style>
     <style name="ScoreButtonRun" parent="Widget.Material3.Button">
@@ -5894,6 +5897,12 @@
         <item name="strokeColor">@color/border_subtle</item>
         <item name="strokeWidth">1.5dp</item>
         <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="ScoreButtonSix" parent="ScoreButtonRun">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="backgroundTint">@color/accent_six</item>
+        <item name="strokeWidth">0dp</item>
     </style>
     <style name="ScoreButtonWicket" parent="ScoreButtonRun">
         <item name="android:textSize">14sp</item>

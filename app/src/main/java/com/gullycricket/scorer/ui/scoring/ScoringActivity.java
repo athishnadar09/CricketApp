@@ -204,22 +204,37 @@ public class ScoringActivity extends AppCompatActivity {
             TextView chip = new TextView(this);
             chip.setText(bs.shortLabel);
             chip.setTextSize(13f);
+            chip.setTypeface(null, android.graphics.Typeface.BOLD);
             chip.setGravity(Gravity.CENTER);
-            chip.setPadding(20, 6, 20, 6);
+            chip.setPadding(24, 6, 24, 6);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT);
             lp.setMarginEnd(8);
             chip.setLayoutParams(lp);
+
+            int bgColor;
+            int textColor = Color.WHITE;
+
             if (bs.isWicket) {
-                chip.setBackgroundColor(getColor(R.color.accent_wicket));
-                chip.setTextColor(Color.WHITE);
+                bgColor = getColor(R.color.accent_wicket);
+            } else if (bs.event != null && bs.event.runsScored == 6) {
+                bgColor = getColor(R.color.accent_six);
+            } else if (bs.event != null && bs.event.runsScored == 4) {
+                bgColor = getColor(R.color.accent_four);
             } else if (bs.isBoundary) {
-                chip.setBackgroundColor(getColor(R.color.accent_boundary));
-                chip.setTextColor(Color.WHITE);
+                bgColor = getColor(R.color.accent_four);
+            } else if (bs.event != null && bs.event.extraType != null && !"NONE".equals(bs.event.extraType)) {
+                bgColor = getColor(R.color.accent_extra);
             } else {
-                chip.setBackgroundColor(getColor(R.color.bg_card_elevated));
-                chip.setTextColor(getColor(R.color.text_primary));
+                bgColor = getColor(R.color.bg_card_elevated);
+                textColor = getColor(R.color.text_primary);
             }
+
+            android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+            pill.setCornerRadius(16f * getResources().getDisplayMetrics().density);
+            pill.setColor(bgColor);
+            chip.setBackground(pill);
+            chip.setTextColor(textColor);
             chip.setOnClickListener(v -> showEditSingleBallDialog(bs.event));
             binding.containerOverChips.addView(chip);
         }
