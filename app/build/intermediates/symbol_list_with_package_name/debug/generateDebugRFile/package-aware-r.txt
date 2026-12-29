@@ -37,6 +37,7 @@ drawable bg_coin_tails
 drawable bg_equation_banner
 drawable bg_header_gradient
 drawable bg_team_badge
+drawable bg_win_prob_banner
 drawable ic_expand_less
 drawable ic_expand_more
 drawable ic_launcher_background
@@ -125,6 +126,7 @@ id layoutInningsHeader
 id layoutNonStriker
 id layoutOverHeader
 id layoutTargetContainer
+id layoutWinPctContainer
 id layoutYetToBat
 id legendTeam1Color
 id legendTeam1Text
@@ -172,6 +174,7 @@ id tvBatterSixes
 id tvBatterSr
 id tvBattingLine
 id tvBattingTeamBadge
+id tvBattingTeamWinPct
 id tvBowlerEcon
 id tvBowlerFigures
 id tvBowlerMaidens
@@ -180,6 +183,7 @@ id tvBowlerOvers
 id tvBowlerRuns
 id tvBowlerWickets
 id tvBowlingLine
+id tvBowlingTeamWinPct
 id tvCoinLabel
 id tvCoinLetter
 id tvCommentaryBadge
@@ -239,6 +243,8 @@ id tvTossSummary
 id tvTotalScore
 id tvYetToBat
 id viewPager
+id viewWinPctBatBar
+id viewWinPctBowlBar
 layout activity_history
 layout activity_home
 layout activity_match_setup

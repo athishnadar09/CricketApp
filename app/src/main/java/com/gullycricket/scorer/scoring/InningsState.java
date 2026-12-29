@@ -88,4 +88,50 @@ public class InningsState {
     public BowlerStats getCurrentBowlerStats() {
         return bowlerStatsMap.get(currentBowlerId);
     }
+
+    public int getProjectedScoreAtCrr() {
+        if (legalBalls == 0) return 0;
+        int bpo = ballsPerOver > 0 ? ballsPerOver : 6;
+        int totalMaxBalls = totalOvers * bpo;
+        int ballsRemaining = Math.max(0, totalMaxBalls - legalBalls);
+        double crr = getCurrentRunRate();
+        double remainingOvers = ballsRemaining / (double) bpo;
+        return (int) Math.round(totalRuns + remainingOvers * crr);
+    }
+
+    public int getProjectedScoreAtRpo(double rpo) {
+        int bpo = ballsPerOver > 0 ? ballsPerOver : 6;
+        int totalMaxBalls = totalOvers * bpo;
+        int ballsRemaining = Math.max(0, totalMaxBalls - legalBalls);
+        double remainingOvers = ballsRemaining / (double) bpo;
+        return (int) Math.round(totalRuns + remainingOvers * rpo);
+    }
+
+    public int getBattingWinPercentage() {
+        if (targetRuns <= 0) return 50;
+        int runsNeeded = getRunsNeeded();
+        if (runsNeeded <= 0) return 100;
+        int ballsRem = getBallsRemaining();
+        if (ballsRem <= 0 || isInningsOver) {
+            return (totalRuns == targetRuns - 1) ? 50 : 0;
+        }
+
+        int wicketsLost = wickets;
+        int maxWickets = Math.max(1, battingOrder.size());
+        int wicketsRem = Math.max(0, maxWickets - wicketsLost);
+
+        if (wicketsRem <= 0) return 0;
+
+        double rrr = getRequiredRunRate();
+        double doableRpo = 3.5 + (wicketsRem * 0.65);
+        double z = (doableRpo - rrr) * 0.45 + (wicketsRem - 5) * 0.12;
+        double prob = 1.0 / (1.0 + Math.exp(-z));
+
+        int pct = (int) Math.round(prob * 100.0);
+        return Math.max(1, Math.min(99, pct));
+    }
+
+    public int getBowlingWinPercentage() {
+        return 100 - getBattingWinPercentage();
+    }
 }

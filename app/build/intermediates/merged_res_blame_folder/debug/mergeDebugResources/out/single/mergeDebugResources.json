@@ -148,6 +148,10 @@
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_commentary_ball.xml"
     },
     {
+        "merged": "com.gullycricket.scorer.app-debug-3:/drawable_bg_win_prob_banner.xml.flat",
+        "source": "com.gullycricket.scorer.app-main-5:/drawable/bg_win_prob_banner.xml"
+    },
+    {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_ic_expand_more.xml.flat",
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\ic_expand_more.xml"
     }

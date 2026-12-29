@@ -137,7 +137,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Target / Chase Equation Banner -->
+        <!-- Target / Chase Equation Banner (1st Innings Projected / 2nd Innings Target) -->
         <LinearLayout
             android:id="@+id/layoutTargetContainer"
             android:layout_width="match_parent"
@@ -156,9 +156,84 @@
                 android:fontFeatureSettings="tnum"
                 android:gravity="center"
                 android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
                 tools:text="Target 110 • Need 24 runs from 16 balls • RRR 9.00" />
+        </LinearLayout>
+
+        <!-- Win Probability Banner (2nd Innings) -->
+        <LinearLayout
+            android:id="@+id/layoutWinPctContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_win_prob_banner"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:visibility="gone">
+
+            <!-- Win Pct Text Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvBattingTeamWinPct"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="#34D399"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="SUPER KINGS 65%" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="WIN PROBABILITY"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBowlingTeamWinPct"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:textColor="#60A5FA"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    tools:text="ROYAL CHALLENGERS 35%" />
+            </LinearLayout>
+
+            <!-- Visual Progress Split Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="6dp"
+                android:background="#1E293B"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/viewWinPctBatBar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="65"
+                    android:background="#10B981" />
+
+                <View
+                    android:id="@+id/viewWinPctBowlBar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="35"
+                    android:background="#3B82F6" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Current Over Chips Timeline -->

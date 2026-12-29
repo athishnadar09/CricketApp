@@ -183,6 +183,7 @@ public class ScoringActivity extends AppCompatActivity {
         }
 
         if (activeInnings.targetRuns > 0) {
+            // 2nd Innings Target Chase Banner
             binding.layoutTargetContainer.setVisibility(View.VISIBLE);
             double rrr = currentState.getRequiredRunRate();
             String rrrStr = Double.isInfinite(rrr) ? "∞" : String.format(Locale.US, "%.2f", rrr);
@@ -192,8 +193,36 @@ public class ScoringActivity extends AppCompatActivity {
                     currentState.getRunsNeeded(),
                     currentState.getBallsRemaining(),
                     rrrStr));
+
+            // 2nd Innings Win Percentage Meter
+            binding.layoutWinPctContainer.setVisibility(View.VISIBLE);
+            int batWinPct = currentState.getBattingWinPercentage();
+            int bowlWinPct = 100 - batWinPct;
+            binding.tvBattingTeamWinPct.setText(String.format(Locale.US, "%s %d%%", battingTeamName.toUpperCase(), batWinPct));
+            binding.tvBowlingTeamWinPct.setText(String.format(Locale.US, "%s %d%%", bowlingTeamName.toUpperCase(), bowlWinPct));
+
+            LinearLayout.LayoutParams batLp = (LinearLayout.LayoutParams) binding.viewWinPctBatBar.getLayoutParams();
+            batLp.weight = Math.max(1, batWinPct);
+            binding.viewWinPctBatBar.setLayoutParams(batLp);
+
+            LinearLayout.LayoutParams bowlLp = (LinearLayout.LayoutParams) binding.viewWinPctBowlBar.getLayoutParams();
+            bowlLp.weight = Math.max(1, bowlWinPct);
+            binding.viewWinPctBowlBar.setLayoutParams(bowlLp);
         } else {
-            binding.layoutTargetContainer.setVisibility(View.GONE);
+            // 1st Innings Projected Score Banner
+            binding.layoutTargetContainer.setVisibility(View.VISIBLE);
+            binding.layoutWinPctContainer.setVisibility(View.GONE);
+
+            if (currentState.legalBalls == 0) {
+                binding.tvTargetInfo.setText("PROJECTED: -- (Start batting to calculate)");
+            } else {
+                int projCrr = currentState.getProjectedScoreAtCrr();
+                int proj8 = currentState.getProjectedScoreAtRpo(8.0);
+                int proj10 = currentState.getProjectedScoreAtRpo(10.0);
+                binding.tvTargetInfo.setText(String.format(Locale.US,
+                        "PROJECTED: %d (at CRR %.2f) • @8 rpo: %d • @10 rpo: %d",
+                        projCrr, currentState.getCurrentRunRate(), proj8, proj10));
+            }
         }
 
         binding.tvFreeHitBadge.setVisibility(currentState.isFreeHitNext ? View.VISIBLE : View.GONE);

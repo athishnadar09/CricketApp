@@ -36,6 +36,7 @@ int drawable bg_coin_tails 0x0
 int drawable bg_equation_banner 0x0
 int drawable bg_header_gradient 0x0
 int drawable bg_team_badge 0x0
+int drawable bg_win_prob_banner 0x0
 int drawable ic_expand_less 0x0
 int drawable ic_expand_more 0x0
 int drawable ic_launcher_background 0x0
@@ -124,6 +125,7 @@ int id layoutInningsHeader 0x0
 int id layoutNonStriker 0x0
 int id layoutOverHeader 0x0
 int id layoutTargetContainer 0x0
+int id layoutWinPctContainer 0x0
 int id layoutYetToBat 0x0
 int id legendTeam1Color 0x0
 int id legendTeam1Text 0x0
@@ -171,6 +173,7 @@ int id tvBatterSixes 0x0
 int id tvBatterSr 0x0
 int id tvBattingLine 0x0
 int id tvBattingTeamBadge 0x0
+int id tvBattingTeamWinPct 0x0
 int id tvBowlerEcon 0x0
 int id tvBowlerFigures 0x0
 int id tvBowlerMaidens 0x0
@@ -179,6 +182,7 @@ int id tvBowlerOvers 0x0
 int id tvBowlerRuns 0x0
 int id tvBowlerWickets 0x0
 int id tvBowlingLine 0x0
+int id tvBowlingTeamWinPct 0x0
 int id tvCoinLabel 0x0
 int id tvCoinLetter 0x0
 int id tvCommentaryBadge 0x0
@@ -238,6 +242,8 @@ int id tvTossSummary 0x0
 int id tvTotalScore 0x0
 int id tvYetToBat 0x0
 int id viewPager 0x0
+int id viewWinPctBatBar 0x0
+int id viewWinPctBowlBar 0x0
 int layout activity_history 0x0
 int layout activity_home 0x0
 int layout activity_match_setup 0x0

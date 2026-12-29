@@ -90,13 +90,22 @@ public final class ActivityScoringBinding implements ViewBinding {
   public final LinearLayout layoutTargetContainer;
 
   @NonNull
+  public final LinearLayout layoutWinPctContainer;
+
+  @NonNull
   public final TextView tvBattingTeamBadge;
+
+  @NonNull
+  public final TextView tvBattingTeamWinPct;
 
   @NonNull
   public final TextView tvBowlerFigures;
 
   @NonNull
   public final TextView tvBowlerName;
+
+  @NonNull
+  public final TextView tvBowlingTeamWinPct;
 
   @NonNull
   public final TextView tvCrr;
@@ -131,6 +140,12 @@ public final class ActivityScoringBinding implements ViewBinding {
   @NonNull
   public final TextView tvTargetInfo;
 
+  @NonNull
+  public final View viewWinPctBatBar;
+
+  @NonNull
+  public final View viewWinPctBowlBar;
+
   private ActivityScoringBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnAddPlayer, @NonNull MaterialButton btnBack,
       @NonNull MaterialButton btnBye, @NonNull MaterialButton btnChangeBowler,
@@ -143,13 +158,16 @@ public final class ActivityScoringBinding implements ViewBinding {
       @NonNull MaterialButton btnSwapStrike, @NonNull MaterialButton btnUndo,
       @NonNull MaterialButton btnWicket, @NonNull MaterialButton btnWide,
       @NonNull LinearLayout containerOverChips, @NonNull LinearLayout layoutNonStriker,
-      @NonNull LinearLayout layoutTargetContainer, @NonNull TextView tvBattingTeamBadge,
-      @NonNull TextView tvBowlerFigures, @NonNull TextView tvBowlerName, @NonNull TextView tvCrr,
+      @NonNull LinearLayout layoutTargetContainer, @NonNull LinearLayout layoutWinPctContainer,
+      @NonNull TextView tvBattingTeamBadge, @NonNull TextView tvBattingTeamWinPct,
+      @NonNull TextView tvBowlerFigures, @NonNull TextView tvBowlerName,
+      @NonNull TextView tvBowlingTeamWinPct, @NonNull TextView tvCrr,
       @NonNull TextView tvFreeHitBadge, @NonNull TextView tvMatchTitle,
       @NonNull TextView tvNonStrikerName, @NonNull TextView tvNonStrikerScore,
       @NonNull TextView tvOpponentScoreLine, @NonNull TextView tvOvers, @NonNull TextView tvScore,
       @NonNull TextView tvStrikerName, @NonNull TextView tvStrikerScore,
-      @NonNull TextView tvTargetInfo) {
+      @NonNull TextView tvTargetInfo, @NonNull View viewWinPctBatBar,
+      @NonNull View viewWinPctBowlBar) {
     this.rootView = rootView;
     this.btnAddPlayer = btnAddPlayer;
     this.btnBack = btnBack;
@@ -174,9 +192,12 @@ public final class ActivityScoringBinding implements ViewBinding {
     this.containerOverChips = containerOverChips;
     this.layoutNonStriker = layoutNonStriker;
     this.layoutTargetContainer = layoutTargetContainer;
+    this.layoutWinPctContainer = layoutWinPctContainer;
     this.tvBattingTeamBadge = tvBattingTeamBadge;
+    this.tvBattingTeamWinPct = tvBattingTeamWinPct;
     this.tvBowlerFigures = tvBowlerFigures;
     this.tvBowlerName = tvBowlerName;
+    this.tvBowlingTeamWinPct = tvBowlingTeamWinPct;
     this.tvCrr = tvCrr;
     this.tvFreeHitBadge = tvFreeHitBadge;
     this.tvMatchTitle = tvMatchTitle;
@@ -188,6 +209,8 @@ public final class ActivityScoringBinding implements ViewBinding {
     this.tvStrikerName = tvStrikerName;
     this.tvStrikerScore = tvStrikerScore;
     this.tvTargetInfo = tvTargetInfo;
+    this.viewWinPctBatBar = viewWinPctBatBar;
+    this.viewWinPctBowlBar = viewWinPctBowlBar;
   }
 
   @Override
@@ -355,9 +378,21 @@ public final class ActivityScoringBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.layoutWinPctContainer;
+      LinearLayout layoutWinPctContainer = ViewBindings.findChildViewById(rootView, id);
+      if (layoutWinPctContainer == null) {
+        break missingId;
+      }
+
       id = R.id.tvBattingTeamBadge;
       TextView tvBattingTeamBadge = ViewBindings.findChildViewById(rootView, id);
       if (tvBattingTeamBadge == null) {
+        break missingId;
+      }
+
+      id = R.id.tvBattingTeamWinPct;
+      TextView tvBattingTeamWinPct = ViewBindings.findChildViewById(rootView, id);
+      if (tvBattingTeamWinPct == null) {
         break missingId;
       }
 
@@ -370,6 +405,12 @@ public final class ActivityScoringBinding implements ViewBinding {
       id = R.id.tvBowlerName;
       TextView tvBowlerName = ViewBindings.findChildViewById(rootView, id);
       if (tvBowlerName == null) {
+        break missingId;
+      }
+
+      id = R.id.tvBowlingTeamWinPct;
+      TextView tvBowlingTeamWinPct = ViewBindings.findChildViewById(rootView, id);
+      if (tvBowlingTeamWinPct == null) {
         break missingId;
       }
 
@@ -439,13 +480,26 @@ public final class ActivityScoringBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.viewWinPctBatBar;
+      View viewWinPctBatBar = ViewBindings.findChildViewById(rootView, id);
+      if (viewWinPctBatBar == null) {
+        break missingId;
+      }
+
+      id = R.id.viewWinPctBowlBar;
+      View viewWinPctBowlBar = ViewBindings.findChildViewById(rootView, id);
+      if (viewWinPctBowlBar == null) {
+        break missingId;
+      }
+
       return new ActivityScoringBinding((LinearLayout) rootView, btnAddPlayer, btnBack, btnBye,
           btnChangeBowler, btnEditBalls, btnNoBall, btnRetire, btnRun0, btnRun1, btnRun1D, btnRun2,
           btnRun2D, btnRun3, btnRun4, btnRun6, btnScorecard, btnSwapStrike, btnUndo, btnWicket,
-          btnWide, containerOverChips, layoutNonStriker, layoutTargetContainer, tvBattingTeamBadge,
-          tvBowlerFigures, tvBowlerName, tvCrr, tvFreeHitBadge, tvMatchTitle, tvNonStrikerName,
+          btnWide, containerOverChips, layoutNonStriker, layoutTargetContainer,
+          layoutWinPctContainer, tvBattingTeamBadge, tvBattingTeamWinPct, tvBowlerFigures,
+          tvBowlerName, tvBowlingTeamWinPct, tvCrr, tvFreeHitBadge, tvMatchTitle, tvNonStrikerName,
           tvNonStrikerScore, tvOpponentScoreLine, tvOvers, tvScore, tvStrikerName, tvStrikerScore,
-          tvTargetInfo);
+          tvTargetInfo, viewWinPctBatBar, viewWinPctBowlBar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
