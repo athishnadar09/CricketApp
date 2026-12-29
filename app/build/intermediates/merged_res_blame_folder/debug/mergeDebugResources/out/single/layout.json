@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/item_player_stat.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/item_player_stat.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_history.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_history.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/item_match_history.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/item_match_history.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_match_setup.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_match_setup.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_player_stats.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_player_stats.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/item_setup_player.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/item_setup_player.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_scorecard.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_scorecard.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_home.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_home.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-mergeDebugResources-2:/layout/activity_scoring.xml",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_scoring.xml"
+    }
+]

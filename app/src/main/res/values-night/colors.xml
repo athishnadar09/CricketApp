@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_screen">#0B1120</color>
+    <color name="bg_card">#1E293B</color>
+    <color name="bg_card_elevated">#334155</color>
+    <color name="border_subtle">#475569</color>
+
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <color name="accent_primary">#10B981</color>
+    <color name="accent_primary_dark">#059669</color>
+    <color name="accent_boundary">#3B82F6</color>
+    <color name="accent_extra">#F59E0B</color>
+    <color name="accent_wicket">#EF4444</color>
+    <color name="accent_neutral">#475569</color>
+    <color name="chip_free_hit">#FBBF24</color>
+    <color name="chip_free_hit_text">#0F172A</color>
+</resources>

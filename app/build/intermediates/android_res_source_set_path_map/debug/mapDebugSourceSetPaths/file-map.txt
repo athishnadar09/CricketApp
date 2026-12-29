@@ -1,0 +1,8 @@
+com.gullycricket.scorer.app-pngs-0 C:\Projects\Cricket app\app\build\generated\res\pngs\debug
+com.gullycricket.scorer.app-updated_navigation_xml-1 C:\Projects\Cricket app\app\build\generated\updated_navigation_xml\debug
+com.gullycricket.scorer.app-packageDebugResources-2 C:\Projects\Cricket app\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.gullycricket.scorer.app-packageDebugResources-3 C:\Projects\Cricket app\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.gullycricket.scorer.app-debug-4 C:\Projects\Cricket app\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.gullycricket.scorer.app-debug-5 C:\Projects\Cricket app\app\src\debug\res
+com.gullycricket.scorer.app-main-6 C:\Projects\Cricket app\app\src\main\res
+gradleHome-0 C:\Users\athis\.gradle

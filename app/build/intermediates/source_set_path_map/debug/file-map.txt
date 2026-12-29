@@ -1,0 +1,39 @@
+com.gullycricket.scorer.app-pngs-0 C:\Projects\Cricket app\app\build\generated\res\pngs\debug
+com.gullycricket.scorer.app-resValues-1 C:\Projects\Cricket app\app\build\generated\res\resValues\debug
+com.gullycricket.scorer.app-packageDebugResources-2 C:\Projects\Cricket app\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.gullycricket.scorer.app-packageDebugResources-3 C:\Projects\Cricket app\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.gullycricket.scorer.app-merged_res-4 C:\Projects\Cricket app\app\build\intermediates\merged_res\debug
+com.gullycricket.scorer.app-debug-5 C:\Projects\Cricket app\app\src\debug\res
+com.gullycricket.scorer.app-main-6 C:\Projects\Cricket app\app\src\main\res
+com.gullycricket.scorer.app-core-ktx-1.9.0-7 C:\Users\athis\.gradle\caches\9.6.0\transforms\009b979d188fbf6fefe335bd31a0b0eb\transformed\core-ktx-1.9.0\res
+com.gullycricket.scorer.app-annotation-experimental-1.3.0-8 C:\Users\athis\.gradle\caches\9.6.0\transforms\0f2ece99019c7ca8ff3e9dd015a75583\transformed\annotation-experimental-1.3.0\res
+com.gullycricket.scorer.app-cardview-1.0.0-9 C:\Users\athis\.gradle\caches\9.6.0\transforms\2d9cf2479ea6aefbc901c6983929bfba\transformed\cardview-1.0.0\res
+com.gullycricket.scorer.app-core-1.9.0-10 C:\Users\athis\.gradle\caches\9.6.0\transforms\35204f61159bf75d3f6b130bb7aeb06d\transformed\core-1.9.0\res
+com.gullycricket.scorer.app-appcompat-resources-1.6.1-11 C:\Users\athis\.gradle\caches\9.6.0\transforms\35311a077530ab97ae42b79c6db39992\transformed\appcompat-resources-1.6.1\res
+com.gullycricket.scorer.app-constraintlayout-2.1.4-12 C:\Users\athis\.gradle\caches\9.6.0\transforms\3e40f4833b847582e2cff9d9637afda1\transformed\constraintlayout-2.1.4\res
+com.gullycricket.scorer.app-coordinatorlayout-1.1.0-13 C:\Users\athis\.gradle\caches\9.6.0\transforms\427f908573491e9ef329c5c6d14cc7f8\transformed\coordinatorlayout-1.1.0\res
+com.gullycricket.scorer.app-recyclerview-1.3.2-14 C:\Users\athis\.gradle\caches\9.6.0\transforms\42868f8bd29af537a2e5324b1420fd68\transformed\recyclerview-1.3.2\res
+com.gullycricket.scorer.app-emoji2-views-helper-1.2.0-15 C:\Users\athis\.gradle\caches\9.6.0\transforms\4b3a93410c741b9ce630d72e2fb15365\transformed\emoji2-views-helper-1.2.0\res
+com.gullycricket.scorer.app-lifecycle-runtime-2.7.0-16 C:\Users\athis\.gradle\caches\9.6.0\transforms\4d0edb57b1ef292d61361b348fee9fa9\transformed\lifecycle-runtime-2.7.0\res
+com.gullycricket.scorer.app-lifecycle-viewmodel-savedstate-2.7.0-17 C:\Users\athis\.gradle\caches\9.6.0\transforms\4f15b67dc3b1a93d737080251308bf49\transformed\lifecycle-viewmodel-savedstate-2.7.0\res
+com.gullycricket.scorer.app-room-runtime-2.6.1-18 C:\Users\athis\.gradle\caches\9.6.0\transforms\4f8e4af2abebb519ae255b24be455068\transformed\room-runtime-2.6.1\res
+com.gullycricket.scorer.app-sqlite-2.4.0-19 C:\Users\athis\.gradle\caches\9.6.0\transforms\54d1f8d672d0bb989fe70d735823663c\transformed\sqlite-2.4.0\res
+com.gullycricket.scorer.app-activity-1.8.0-20 C:\Users\athis\.gradle\caches\9.6.0\transforms\6126a684c2cd6a5c8f0ba90547124d58\transformed\activity-1.8.0\res
+com.gullycricket.scorer.app-appcompat-1.6.1-21 C:\Users\athis\.gradle\caches\9.6.0\transforms\636c86e1d896f8359db44fc03c07cf51\transformed\appcompat-1.6.1\res
+com.gullycricket.scorer.app-profileinstaller-1.3.0-22 C:\Users\athis\.gradle\caches\9.6.0\transforms\7b52644cdb650bb7dc52458f7ceaf22e\transformed\profileinstaller-1.3.0\res
+com.gullycricket.scorer.app-sqlite-framework-2.4.0-23 C:\Users\athis\.gradle\caches\9.6.0\transforms\868e8d94237ba0174ea92f09e51f8b1f\transformed\sqlite-framework-2.4.0\res
+com.gullycricket.scorer.app-startup-runtime-1.1.1-24 C:\Users\athis\.gradle\caches\9.6.0\transforms\8a9c3ee9c9f5cfd818307c4ee4a7c7ff\transformed\startup-runtime-1.1.1\res
+com.gullycricket.scorer.app-drawerlayout-1.1.1-25 C:\Users\athis\.gradle\caches\9.6.0\transforms\8f7f769539b5c3f67e216542662d7493\transformed\drawerlayout-1.1.1\res
+com.gullycricket.scorer.app-lifecycle-process-2.7.0-26 C:\Users\athis\.gradle\caches\9.6.0\transforms\9be7710d49eb3bd6c025f9ccb9b5cb11\transformed\lifecycle-process-2.7.0\res
+com.gullycricket.scorer.app-lifecycle-livedata-core-2.7.0-27 C:\Users\athis\.gradle\caches\9.6.0\transforms\a349f6bccf24e000693370354ecbdbb7\transformed\lifecycle-livedata-core-2.7.0\res
+com.gullycricket.scorer.app-lifecycle-viewmodel-2.7.0-28 C:\Users\athis\.gradle\caches\9.6.0\transforms\a80bce4b2a828aa4a70fdbd7929feb39\transformed\lifecycle-viewmodel-2.7.0\res
+com.gullycricket.scorer.app-core-runtime-2.2.0-29 C:\Users\athis\.gradle\caches\9.6.0\transforms\b28a62a2b45887187ab5c873dc998492\transformed\core-runtime-2.2.0\res
+com.gullycricket.scorer.app-customview-poolingcontainer-1.0.0-30 C:\Users\athis\.gradle\caches\9.6.0\transforms\b7c1c94f759b884c1d8fe9f29feadec8\transformed\customview-poolingcontainer-1.0.0\res
+com.gullycricket.scorer.app-transition-1.2.0-31 C:\Users\athis\.gradle\caches\9.6.0\transforms\be730dbd195f0071aad826c8200fb5b8\transformed\transition-1.2.0\res
+com.gullycricket.scorer.app-lifecycle-livedata-2.7.0-32 C:\Users\athis\.gradle\caches\9.6.0\transforms\ccd188738a811ea324e815c00091a122\transformed\lifecycle-livedata-2.7.0\res
+com.gullycricket.scorer.app-lifecycle-livedata-core-ktx-2.7.0-33 C:\Users\athis\.gradle\caches\9.6.0\transforms\cd295a9d1ff3f0b947c3f32c4ce3c9a2\transformed\lifecycle-livedata-core-ktx-2.7.0\res
+com.gullycricket.scorer.app-viewpager2-1.1.0-beta02-34 C:\Users\athis\.gradle\caches\9.6.0\transforms\d03c07854cf8d0b13d0e77b2421e5eb9\transformed\viewpager2-1.1.0-beta02\res
+com.gullycricket.scorer.app-material-1.11.0-35 C:\Users\athis\.gradle\caches\9.6.0\transforms\d9a6e58dab92b44eff2809fc330dedf4\transformed\material-1.11.0\res
+com.gullycricket.scorer.app-emoji2-1.2.0-36 C:\Users\athis\.gradle\caches\9.6.0\transforms\dd22c7e0f70db76fbc40795c1959dc1a\transformed\emoji2-1.2.0\res
+com.gullycricket.scorer.app-savedstate-1.2.1-37 C:\Users\athis\.gradle\caches\9.6.0\transforms\e42f71e05abfa5ea487fcdbe877ffe55\transformed\savedstate-1.2.1\res
+com.gullycricket.scorer.app-fragment-1.3.6-38 C:\Users\athis\.gradle\caches\9.6.0\transforms\ee1e6129b49a8f252844dc39596beb0c\transformed\fragment-1.3.6\res
