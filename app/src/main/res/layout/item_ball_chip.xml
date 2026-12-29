@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tvBallChip"
+    android:layout_width="36dp"
+    android:layout_height="36dp"
+    android:layout_marginEnd="6dp"
+    android:background="@drawable/bg_ball_chip"
+    android:fontFeatureSettings="tnum"
+    android:gravity="center"
+    android:textColor="#FFFFFF"
+    android:textSize="12sp"
+    android:textStyle="bold"
+    tools:text="4" />

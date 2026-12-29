@@ -10,7 +10,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.tabs.TabLayout;
 import com.gullycricket.scorer.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -27,37 +29,67 @@ public final class ActivityScorecardBinding implements ViewBinding {
   public final MaterialButton btnShare;
 
   @NonNull
-  public final LinearLayout containerInnings;
+  public final LinearLayout layoutEquationBanner;
 
   @NonNull
-  public final LinearLayout containerMotm;
+  public final LinearLayout scorecardHeaderContainer;
 
   @NonNull
-  public final LinearLayout scorecardContent;
+  public final TabLayout tabLayout;
+
+  @NonNull
+  public final TextView tvCrrMain;
+
+  @NonNull
+  public final TextView tvEquationText;
 
   @NonNull
   public final TextView tvMatchHeader;
 
   @NonNull
-  public final TextView tvResultBanner;
+  public final TextView tvOversMain;
 
   @NonNull
-  public final TextView tvTossInfo;
+  public final TextView tvRrrMain;
+
+  @NonNull
+  public final TextView tvScoreMain;
+
+  @NonNull
+  public final TextView tvTargetMain;
+
+  @NonNull
+  public final TextView tvTeamABadge;
+
+  @NonNull
+  public final TextView tvTeamBBadge;
+
+  @NonNull
+  public final ViewPager2 viewPager;
 
   private ActivityScorecardBinding(@NonNull LinearLayout rootView, @NonNull MaterialButton btnBack,
-      @NonNull MaterialButton btnShare, @NonNull LinearLayout containerInnings,
-      @NonNull LinearLayout containerMotm, @NonNull LinearLayout scorecardContent,
-      @NonNull TextView tvMatchHeader, @NonNull TextView tvResultBanner,
-      @NonNull TextView tvTossInfo) {
+      @NonNull MaterialButton btnShare, @NonNull LinearLayout layoutEquationBanner,
+      @NonNull LinearLayout scorecardHeaderContainer, @NonNull TabLayout tabLayout,
+      @NonNull TextView tvCrrMain, @NonNull TextView tvEquationText,
+      @NonNull TextView tvMatchHeader, @NonNull TextView tvOversMain, @NonNull TextView tvRrrMain,
+      @NonNull TextView tvScoreMain, @NonNull TextView tvTargetMain, @NonNull TextView tvTeamABadge,
+      @NonNull TextView tvTeamBBadge, @NonNull ViewPager2 viewPager) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnShare = btnShare;
-    this.containerInnings = containerInnings;
-    this.containerMotm = containerMotm;
-    this.scorecardContent = scorecardContent;
+    this.layoutEquationBanner = layoutEquationBanner;
+    this.scorecardHeaderContainer = scorecardHeaderContainer;
+    this.tabLayout = tabLayout;
+    this.tvCrrMain = tvCrrMain;
+    this.tvEquationText = tvEquationText;
     this.tvMatchHeader = tvMatchHeader;
-    this.tvResultBanner = tvResultBanner;
-    this.tvTossInfo = tvTossInfo;
+    this.tvOversMain = tvOversMain;
+    this.tvRrrMain = tvRrrMain;
+    this.tvScoreMain = tvScoreMain;
+    this.tvTargetMain = tvTargetMain;
+    this.tvTeamABadge = tvTeamABadge;
+    this.tvTeamBBadge = tvTeamBBadge;
+    this.viewPager = viewPager;
   }
 
   @Override
@@ -99,21 +131,33 @@ public final class ActivityScorecardBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.containerInnings;
-      LinearLayout containerInnings = ViewBindings.findChildViewById(rootView, id);
-      if (containerInnings == null) {
+      id = R.id.layoutEquationBanner;
+      LinearLayout layoutEquationBanner = ViewBindings.findChildViewById(rootView, id);
+      if (layoutEquationBanner == null) {
         break missingId;
       }
 
-      id = R.id.containerMotm;
-      LinearLayout containerMotm = ViewBindings.findChildViewById(rootView, id);
-      if (containerMotm == null) {
+      id = R.id.scorecardHeaderContainer;
+      LinearLayout scorecardHeaderContainer = ViewBindings.findChildViewById(rootView, id);
+      if (scorecardHeaderContainer == null) {
         break missingId;
       }
 
-      id = R.id.scorecardContent;
-      LinearLayout scorecardContent = ViewBindings.findChildViewById(rootView, id);
-      if (scorecardContent == null) {
+      id = R.id.tabLayout;
+      TabLayout tabLayout = ViewBindings.findChildViewById(rootView, id);
+      if (tabLayout == null) {
+        break missingId;
+      }
+
+      id = R.id.tvCrrMain;
+      TextView tvCrrMain = ViewBindings.findChildViewById(rootView, id);
+      if (tvCrrMain == null) {
+        break missingId;
+      }
+
+      id = R.id.tvEquationText;
+      TextView tvEquationText = ViewBindings.findChildViewById(rootView, id);
+      if (tvEquationText == null) {
         break missingId;
       }
 
@@ -123,21 +167,52 @@ public final class ActivityScorecardBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tvResultBanner;
-      TextView tvResultBanner = ViewBindings.findChildViewById(rootView, id);
-      if (tvResultBanner == null) {
+      id = R.id.tvOversMain;
+      TextView tvOversMain = ViewBindings.findChildViewById(rootView, id);
+      if (tvOversMain == null) {
         break missingId;
       }
 
-      id = R.id.tvTossInfo;
-      TextView tvTossInfo = ViewBindings.findChildViewById(rootView, id);
-      if (tvTossInfo == null) {
+      id = R.id.tvRrrMain;
+      TextView tvRrrMain = ViewBindings.findChildViewById(rootView, id);
+      if (tvRrrMain == null) {
+        break missingId;
+      }
+
+      id = R.id.tvScoreMain;
+      TextView tvScoreMain = ViewBindings.findChildViewById(rootView, id);
+      if (tvScoreMain == null) {
+        break missingId;
+      }
+
+      id = R.id.tvTargetMain;
+      TextView tvTargetMain = ViewBindings.findChildViewById(rootView, id);
+      if (tvTargetMain == null) {
+        break missingId;
+      }
+
+      id = R.id.tvTeamABadge;
+      TextView tvTeamABadge = ViewBindings.findChildViewById(rootView, id);
+      if (tvTeamABadge == null) {
+        break missingId;
+      }
+
+      id = R.id.tvTeamBBadge;
+      TextView tvTeamBBadge = ViewBindings.findChildViewById(rootView, id);
+      if (tvTeamBBadge == null) {
+        break missingId;
+      }
+
+      id = R.id.viewPager;
+      ViewPager2 viewPager = ViewBindings.findChildViewById(rootView, id);
+      if (viewPager == null) {
         break missingId;
       }
 
       return new ActivityScorecardBinding((LinearLayout) rootView, btnBack, btnShare,
-          containerInnings, containerMotm, scorecardContent, tvMatchHeader, tvResultBanner,
-          tvTossInfo);
+          layoutEquationBanner, scorecardHeaderContainer, tabLayout, tvCrrMain, tvEquationText,
+          tvMatchHeader, tvOversMain, tvRrrMain, tvScoreMain, tvTargetMain, tvTeamABadge,
+          tvTeamBBadge, viewPager);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

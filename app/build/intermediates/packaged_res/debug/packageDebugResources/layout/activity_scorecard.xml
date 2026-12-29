@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_screen"
     android:orientation="vertical">
 
+    <!-- Top Action Bar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/bg_card"
+        android:layout_height="52dp"
+        android:background="@color/broadcast_navy_dark"
         android:gravity="center_vertical"
         android:paddingHorizontal="12dp">
 
@@ -17,84 +19,199 @@
             android:id="@+id/btnBack"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="44dp"
             android:text="← Back"
-            android:textColor="@color/text_primary" />
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
 
         <TextView
+            android:id="@+id/tvMatchHeader"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:ellipsize="end"
             android:gravity="center"
-            android:text="Scorecard"
-            android:textColor="@color/text_primary"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="SUPER KINGS vs ROYAL CHALLENGERS" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnShare"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="44dp"
             android:text="Share"
-            android:textColor="@color/accent_primary"
+            android:textColor="@color/broadcast_gold"
+            android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <ScrollView
+    <!-- Broadcast Score Header (Stays at Top) -->
+    <LinearLayout
+        android:id="@+id/scorecardHeaderContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_gradient"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp">
 
+        <!-- Badges & Score Row -->
         <LinearLayout
-            android:id="@+id/scorecardContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/bg_screen"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <!-- Team A Badge -->
             <TextView
-                android:id="@+id/tvMatchHeader"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Team A vs Team B"
-                android:textColor="@color/text_primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:id="@+id/tvTeamABadge"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_team_badge"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="SK" />
 
-            <TextView
-                android:id="@+id/tvResultBanner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="In Progress"
-                android:textColor="@color/accent_primary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvTossInfo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text=""
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
-
+            <!-- Main Score & Rates -->
             <LinearLayout
-                android:id="@+id/containerMotm"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="8dp">
 
-            <LinearLayout
-                android:id="@+id/containerInnings"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
+                <!-- Score & Overs -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvScoreMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="#FFFFFF"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        tools:text="86/3" />
+
+                    <TextView
+                        android:id="@+id/tvOversMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="@color/broadcast_gold"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        tools:text="(7.2 ov)" />
+                </LinearLayout>
+
+                <!-- Rates (CRR, RRR, Target) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvCrrMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="#E2E8F0"
+                        android:textSize="12sp"
+                        tools:text="CRR 11.72" />
+
+                    <TextView
+                        android:id="@+id/tvRrrMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="@color/broadcast_gold"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="RRR 9.00" />
+
+                    <TextView
+                        android:id="@+id/tvTargetMain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="#94A3B8"
+                        android:textSize="12sp"
+                        tools:text="TARGET 110" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Team B Badge -->
+            <TextView
+                android:id="@+id/tvTeamBBadge"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_team_badge"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="RCB" />
         </LinearLayout>
-    </ScrollView>
+
+        <!-- Equation Banner ("Need 24 runs from 16 balls") -->
+        <LinearLayout
+            android:id="@+id/layoutEquationBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_equation_banner"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp">
+
+            <TextView
+                android:id="@+id/tvEquationText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Need 24 runs from 16 balls to win" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Broadcast Navigation Tabs -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/broadcast_navy_dark"
+        app:tabIndicatorColor="@color/broadcast_gold"
+        app:tabIndicatorHeight="3dp"
+        app:tabMode="scrollable"
+        app:tabRippleColor="@null"
+        app:tabSelectedTextColor="@color/broadcast_gold"
+        app:tabTextAppearance="@style/TextAppearance.Material3.TitleSmall"
+        app:tabTextColor="#94A3B8" />
+
+    <!-- Swipeable Tab ViewPager2 -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
 </LinearLayout>

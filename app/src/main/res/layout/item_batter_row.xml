@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="6dp">
+
+    <!-- Batter Name & Dismissal Line -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3.2"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvBatterName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="* V. Kohli" />
+
+        <TextView
+            android:id="@+id/tvDismissalSubtext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            tools:text="c Jadeja b Pathirana" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvBatterRuns"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.9"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="42" />
+
+    <TextView
+        android:id="@+id/tvBatterBalls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.9"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="22" />
+
+    <TextView
+        android:id="@+id/tvBatterFours"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.8"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="5" />
+
+    <TextView
+        android:id="@+id/tvBatterSixes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.8"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="2" />
+
+    <TextView
+        android:id="@+id/tvBatterSr"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="190.9" />
+
+</LinearLayout>

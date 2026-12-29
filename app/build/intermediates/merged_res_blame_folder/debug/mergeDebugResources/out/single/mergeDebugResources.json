@@ -4,40 +4,32 @@
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_coin_tails.xml"
     },
     {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_fragment_tab_scorecard.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\fragment_tab_scorecard.xml"
+    },
+    {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_ic_launcher_background.xml.flat",
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_fragment_tab_live.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\fragment_tab_live.xml"
     },
     {
         "merged": "com.gullycricket.scorer.app-debug-3:/layout_activity_scoring.xml.flat",
         "source": "com.gullycricket.scorer.app-main-5:/layout/activity_scoring.xml"
     },
     {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\xml_file_paths.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\xml\\file_paths.xml"
-    },
-    {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_ic_launcher_foreground.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\ic_launcher_foreground.xml"
-    },
-    {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_activity_match_setup.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\activity_match_setup.xml"
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_bg_ball_chip.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_ball_chip.xml"
     },
     {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_dialog_coin_toss.xml.flat",
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\dialog_coin_toss.xml"
     },
     {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_player_library.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_player_library.xml"
-    },
-    {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_activity_scoring.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\activity_scoring.xml"
-    },
-    {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_bg_coin_heads.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_coin_heads.xml"
+        "merged": "com.gullycricket.scorer.app-debug-3:/layout_activity_match_setup.xml.flat",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_match_setup.xml"
     },
     {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_activity_history.xml.flat",
@@ -48,8 +40,88 @@
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\activity_scorecard.xml"
     },
     {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_fragment_tab_commentary.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\fragment_tab_commentary.xml"
+    },
+    {
+        "merged": "com.gullycricket.scorer.app-debug-3:/layout_activity_home.xml.flat",
+        "source": "com.gullycricket.scorer.app-main-5:/layout/activity_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_bg_equation_banner.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_equation_banner.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_player_stat.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_player_stat.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_batter_row.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_batter_row.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_bowler_row.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_bowler_row.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_bg_team_badge.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_team_badge.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_ball_chip.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_ball_chip.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\xml\\file_paths.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_activity_match_setup.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\activity_match_setup.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_player_library.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_player_library.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_bg_coin_heads.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_coin_heads.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_activity_scoring.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\activity_scoring.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_fragment_tab_graphs.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\fragment_tab_graphs.xml"
+    },
+    {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_setup_player.xml.flat",
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_setup_player.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_ic_expand_less.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\ic_expand_less.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_bg_header_gradient.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\bg_header_gradient.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_innings_scorecard.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_innings_scorecard.xml"
+    },
+    {
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_fragment_tab_info.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\fragment_tab_info.xml"
     },
     {
         "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_saved_player_pick.xml.flat",
@@ -80,11 +152,11 @@
         "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\mipmap-anydpi-v26\\ic_launcher.xml"
     },
     {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_player_stat.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_player_stat.xml"
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\layout_item_commentary_ball.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\layout\\item_commentary_ball.xml"
     },
     {
-        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+        "merged": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-debug-3:\\drawable_ic_expand_more.xml.flat",
+        "source": "C:\\Users\\athis\\.gradle\\daemon\\9.6.0\\com.gullycricket.scorer.app-main-5:\\drawable\\ic_expand_more.xml"
     }
 ]

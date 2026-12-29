@@ -4,7 +4,7 @@ package com.gullycricket.scorer.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,7 +19,7 @@ import java.lang.String;
 
 public final class ActivityHomeBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final ScrollView rootView;
 
   @NonNull
   public final MaterialButton btnMatchHistory;
@@ -45,11 +45,11 @@ public final class ActivityHomeBinding implements ViewBinding {
   @NonNull
   public final TextView tvResumeTeams;
 
-  private ActivityHomeBinding(@NonNull LinearLayout rootView,
-      @NonNull MaterialButton btnMatchHistory, @NonNull MaterialButton btnNewMatch,
-      @NonNull MaterialButton btnPlayerStats, @NonNull MaterialButton btnPlayers,
-      @NonNull MaterialButton btnResumeMatch, @NonNull MaterialButton btnToggleTheme,
-      @NonNull MaterialCardView cardResumeMatch, @NonNull TextView tvResumeTeams) {
+  private ActivityHomeBinding(@NonNull ScrollView rootView, @NonNull MaterialButton btnMatchHistory,
+      @NonNull MaterialButton btnNewMatch, @NonNull MaterialButton btnPlayerStats,
+      @NonNull MaterialButton btnPlayers, @NonNull MaterialButton btnResumeMatch,
+      @NonNull MaterialButton btnToggleTheme, @NonNull MaterialCardView cardResumeMatch,
+      @NonNull TextView tvResumeTeams) {
     this.rootView = rootView;
     this.btnMatchHistory = btnMatchHistory;
     this.btnNewMatch = btnNewMatch;
@@ -63,7 +63,7 @@ public final class ActivityHomeBinding implements ViewBinding {
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public ScrollView getRoot() {
     return rootView;
   }
 
@@ -136,7 +136,7 @@ public final class ActivityHomeBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityHomeBinding((LinearLayout) rootView, btnMatchHistory, btnNewMatch,
+      return new ActivityHomeBinding((ScrollView) rootView, btnMatchHistory, btnNewMatch,
           btnPlayerStats, btnPlayers, btnResumeMatch, btnToggleTheme, cardResumeMatch,
           tvResumeTeams);
     }

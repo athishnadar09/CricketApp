@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="6dp">
+
+    <TextView
+        android:id="@+id/tvBowlerName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3.2"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="R. Jadeja" />
+
+    <TextView
+        android:id="@+id/tvBowlerOvers"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.9"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        tools:text="1.2" />
+
+    <TextView
+        android:id="@+id/tvBowlerMaidens"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.8"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="0" />
+
+    <TextView
+        android:id="@+id/tvBowlerRuns"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.9"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="14" />
+
+    <TextView
+        android:id="@+id/tvBowlerWickets"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.8"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/tvBowlerEcon"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        tools:text="10.5" />
+
+</LinearLayout>
