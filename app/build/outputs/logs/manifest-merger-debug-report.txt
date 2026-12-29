@@ -1,20 +1,20 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:42:9-50:20
+INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:46:9-54:20
 	android:grantUriPermissions
-		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:46:13-47
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:50:13-47
 	android:authorities
 		INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml
-		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:44:13-64
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:48:13-64
 	android:exported
-		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:45:13-37
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:49:13-37
 	android:name
-		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:43:13-62
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:47:13-62
 manifest
-ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-54:12
-INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-54:12
-INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-54:12
-INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-54:12
+ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-58:12
+INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-58:12
+INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-58:12
+INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:1-58:12
 MERGED from [androidx.databinding:viewbinding:9.5.3] C:\Users\athis\.gradle\caches\9.6.0\transforms\afb427d316552782a062825b6b5a1437\transformed\viewbinding-9.5.3\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\32a9cd35aa28de6ca0b93fadd87ca869\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\athis\.gradle\caches\9.6.0\transforms\116bcac9597493a29a1e43ab36bac4ec\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
@@ -71,8 +71,8 @@ MERGED from [androidx.print:print:1.0.0] C:\Users\athis\.gradle\caches\9.6.0\tra
 	xmlns:android
 		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:2:11-69
 application
-ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:4:5-52:19
-INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:4:5-52:19
+ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:4:5-56:19
+INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:4:5-56:19
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\32a9cd35aa28de6ca0b93fadd87ca869\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\32a9cd35aa28de6ca0b93fadd87ca869\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\athis\.gradle\caches\9.6.0\transforms\116bcac9597493a29a1e43ab36bac4ec\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -155,12 +155,18 @@ ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:38:9-40:40
 		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:40:13-37
 	android:name
 		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:39:13-57
-meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:47:13-49:54
-	android:resource
-		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:49:17-51
+activity#com.gullycricket.scorer.ui.players.PlayersActivity
+ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:42:9-44:40
+	android:exported
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:44:13-37
 	android:name
-		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:48:17-67
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:43:13-55
+meta-data#android.support.FILE_PROVIDER_PATHS
+ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:51:13-53:54
+	android:resource
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:53:17-51
+	android:name
+		ADDED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml:52:17-67
 uses-sdk
 INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Projects\Cricket app\app\src\main\AndroidManifest.xml

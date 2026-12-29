@@ -27,7 +27,7 @@ import com.gullycricket.scorer.data.entity.PlayerEntity;
         InningsEntity.class,
         BallEventEntity.class
     },
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 public abstract class CricketDatabase extends RoomDatabase {
@@ -41,6 +41,17 @@ public abstract class CricketDatabase extends RoomDatabase {
             db.execSQL("ALTER TABLE matches ADD COLUMN tossCall TEXT DEFAULT ''");
             db.execSQL("ALTER TABLE matches ADD COLUMN tossCoinResult TEXT DEFAULT ''");
             db.execSQL("ALTER TABLE matches ADD COLUMN manOfTheMatchOverridePlayerId INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
+    private static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE players ADD COLUMN nickname TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE players ADD COLUMN photoPath TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE players ADD COLUMN battingStyle TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE players ADD COLUMN bowlingStyle TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE players ADD COLUMN isArchived INTEGER NOT NULL DEFAULT 0");
         }
     };
 
@@ -58,8 +69,7 @@ public abstract class CricketDatabase extends RoomDatabase {
                             CricketDatabase.class,
                             "gully_cricket_db"
                         )
-                        .addMigrations(MIGRATION_1_2)
-                        .fallbackToDestructiveMigration()
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                         .build();
                 }
             }

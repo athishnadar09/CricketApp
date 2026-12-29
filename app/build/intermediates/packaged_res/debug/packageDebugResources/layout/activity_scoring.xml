@@ -172,10 +172,15 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/layoutNonStriker"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:orientation="horizontal">
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal"
+                android:paddingVertical="2dp">
 
                 <TextView
                     android:id="@+id/tvNonStrikerName"
@@ -243,9 +248,9 @@
             android:layout_marginEnd="3dp"
             android:layout_weight="1"
             android:paddingHorizontal="4dp"
-            android:text="Swap"
+            android:text="⇄ Swap Strike"
             android:textColor="@color/text_primary"
-            android:textSize="12sp"
+            android:textSize="11sp"
             app:strokeColor="@color/border_subtle" />
 
         <com.google.android.material.button.MaterialButton

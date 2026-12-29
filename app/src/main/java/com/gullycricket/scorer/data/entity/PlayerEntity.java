@@ -12,10 +12,23 @@ public class PlayerEntity {
     @NonNull
     public String name;
 
+    public String nickname = "";
+    public String photoPath = "";
+    public String battingStyle = "";
+    public String bowlingStyle = "";
+    public boolean isArchived = false;
+
     public long createdAt;
 
     public PlayerEntity(@NonNull String name, long createdAt) {
         this.name = name;
         this.createdAt = createdAt;
+    }
+
+    public String getDisplayName() {
+        if (nickname != null && !nickname.trim().isEmpty()) {
+            return name + " (" + nickname.trim() + ")";
+        }
+        return name;
     }
 }

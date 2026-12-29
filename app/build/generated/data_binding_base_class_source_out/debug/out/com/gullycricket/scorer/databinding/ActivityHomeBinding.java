@@ -31,6 +31,9 @@ public final class ActivityHomeBinding implements ViewBinding {
   public final MaterialButton btnPlayerStats;
 
   @NonNull
+  public final MaterialButton btnPlayers;
+
+  @NonNull
   public final MaterialButton btnResumeMatch;
 
   @NonNull
@@ -44,13 +47,14 @@ public final class ActivityHomeBinding implements ViewBinding {
 
   private ActivityHomeBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnMatchHistory, @NonNull MaterialButton btnNewMatch,
-      @NonNull MaterialButton btnPlayerStats, @NonNull MaterialButton btnResumeMatch,
-      @NonNull MaterialButton btnToggleTheme, @NonNull MaterialCardView cardResumeMatch,
-      @NonNull TextView tvResumeTeams) {
+      @NonNull MaterialButton btnPlayerStats, @NonNull MaterialButton btnPlayers,
+      @NonNull MaterialButton btnResumeMatch, @NonNull MaterialButton btnToggleTheme,
+      @NonNull MaterialCardView cardResumeMatch, @NonNull TextView tvResumeTeams) {
     this.rootView = rootView;
     this.btnMatchHistory = btnMatchHistory;
     this.btnNewMatch = btnNewMatch;
     this.btnPlayerStats = btnPlayerStats;
+    this.btnPlayers = btnPlayers;
     this.btnResumeMatch = btnResumeMatch;
     this.btnToggleTheme = btnToggleTheme;
     this.cardResumeMatch = cardResumeMatch;
@@ -102,6 +106,12 @@ public final class ActivityHomeBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnPlayers;
+      MaterialButton btnPlayers = ViewBindings.findChildViewById(rootView, id);
+      if (btnPlayers == null) {
+        break missingId;
+      }
+
       id = R.id.btnResumeMatch;
       MaterialButton btnResumeMatch = ViewBindings.findChildViewById(rootView, id);
       if (btnResumeMatch == null) {
@@ -127,7 +137,8 @@ public final class ActivityHomeBinding implements ViewBinding {
       }
 
       return new ActivityHomeBinding((LinearLayout) rootView, btnMatchHistory, btnNewMatch,
-          btnPlayerStats, btnResumeMatch, btnToggleTheme, cardResumeMatch, tvResumeTeams);
+          btnPlayerStats, btnPlayers, btnResumeMatch, btnToggleTheme, cardResumeMatch,
+          tvResumeTeams);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -4,6 +4,7 @@
     <string name="new_match">New Match</string>
     <string name="match_history">Match History</string>
     <string name="player_stats">Player Stats</string>
+    <string name="players">Players</string>
     <string name="toggle_theme">Theme</string>
     <string name="start_match">Start Match</string>
     <string name="undo">Undo</string>

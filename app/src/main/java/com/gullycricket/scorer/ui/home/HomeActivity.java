@@ -13,6 +13,7 @@ import com.gullycricket.scorer.data.entity.MatchEntity;
 import com.gullycricket.scorer.data.repo.CricketRepository;
 import com.gullycricket.scorer.databinding.ActivityHomeBinding;
 import com.gullycricket.scorer.ui.history.HistoryActivity;
+import com.gullycricket.scorer.ui.players.PlayersActivity;
 import com.gullycricket.scorer.ui.scoring.ScoringActivity;
 import com.gullycricket.scorer.ui.setup.MatchSetupActivity;
 import com.gullycricket.scorer.ui.stats.PlayerStatsActivity;
@@ -36,6 +37,9 @@ public class HomeActivity extends AppCompatActivity {
 
         binding.btnMatchHistory.setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+
+        binding.btnPlayers.setOnClickListener(v ->
+                startActivity(new Intent(this, PlayersActivity.class)));
 
         binding.btnPlayerStats.setOnClickListener(v ->
                 startActivity(new Intent(this, PlayerStatsActivity.class)));

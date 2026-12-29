@@ -50,6 +50,9 @@
         <activity
             android:name="com.gullycricket.scorer.ui.stats.PlayerStatsActivity"
             android:exported="false" />
+        <activity
+            android:name="com.gullycricket.scorer.ui.players.PlayersActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

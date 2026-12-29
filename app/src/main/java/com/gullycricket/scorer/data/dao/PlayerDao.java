@@ -28,9 +28,18 @@ public interface PlayerDao {
     @Query("SELECT * FROM players ORDER BY name ASC")
     List<PlayerEntity> getAllPlayersSync();
 
+    @Query("SELECT * FROM players WHERE isArchived = 0 ORDER BY name ASC")
+    LiveData<List<PlayerEntity>> getActivePlayersLive();
+
+    @Query("SELECT * FROM players WHERE isArchived = 0 ORDER BY name ASC")
+    List<PlayerEntity> getActivePlayersSync();
+
+    @Query("UPDATE players SET isArchived = :archived WHERE id = :playerId")
+    void setArchived(long playerId, boolean archived);
+
     @Query("SELECT * FROM players WHERE id = :id")
     PlayerEntity getPlayerByIdSync(long id);
 
-    @Query("SELECT * FROM players WHERE LOWER(name) = LOWER(:name) LIMIT 1")
+    @Query("SELECT * FROM players WHERE LOWER(TRIM(name)) = LOWER(TRIM(:name)) LIMIT 1")
     PlayerEntity findByNameSync(String name);
 }

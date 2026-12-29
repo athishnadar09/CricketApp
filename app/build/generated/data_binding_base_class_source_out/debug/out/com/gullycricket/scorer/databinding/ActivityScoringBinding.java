@@ -84,6 +84,9 @@ public final class ActivityScoringBinding implements ViewBinding {
   public final LinearLayout containerOverChips;
 
   @NonNull
+  public final LinearLayout layoutNonStriker;
+
+  @NonNull
   public final TextView tvBowlerFigures;
 
   @NonNull
@@ -130,12 +133,12 @@ public final class ActivityScoringBinding implements ViewBinding {
       @NonNull MaterialButton btnRun6, @NonNull MaterialButton btnScorecard,
       @NonNull MaterialButton btnSwapStrike, @NonNull MaterialButton btnUndo,
       @NonNull MaterialButton btnWicket, @NonNull MaterialButton btnWide,
-      @NonNull LinearLayout containerOverChips, @NonNull TextView tvBowlerFigures,
-      @NonNull TextView tvBowlerName, @NonNull TextView tvCrr, @NonNull TextView tvFreeHitBadge,
-      @NonNull TextView tvMatchTitle, @NonNull TextView tvNonStrikerName,
-      @NonNull TextView tvNonStrikerScore, @NonNull TextView tvOvers, @NonNull TextView tvScore,
-      @NonNull TextView tvStrikerName, @NonNull TextView tvStrikerScore,
-      @NonNull TextView tvTargetInfo) {
+      @NonNull LinearLayout containerOverChips, @NonNull LinearLayout layoutNonStriker,
+      @NonNull TextView tvBowlerFigures, @NonNull TextView tvBowlerName, @NonNull TextView tvCrr,
+      @NonNull TextView tvFreeHitBadge, @NonNull TextView tvMatchTitle,
+      @NonNull TextView tvNonStrikerName, @NonNull TextView tvNonStrikerScore,
+      @NonNull TextView tvOvers, @NonNull TextView tvScore, @NonNull TextView tvStrikerName,
+      @NonNull TextView tvStrikerScore, @NonNull TextView tvTargetInfo) {
     this.rootView = rootView;
     this.btnAddPlayer = btnAddPlayer;
     this.btnBack = btnBack;
@@ -158,6 +161,7 @@ public final class ActivityScoringBinding implements ViewBinding {
     this.btnWicket = btnWicket;
     this.btnWide = btnWide;
     this.containerOverChips = containerOverChips;
+    this.layoutNonStriker = layoutNonStriker;
     this.tvBowlerFigures = tvBowlerFigures;
     this.tvBowlerName = tvBowlerName;
     this.tvCrr = tvCrr;
@@ -325,6 +329,12 @@ public final class ActivityScoringBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.layoutNonStriker;
+      LinearLayout layoutNonStriker = ViewBindings.findChildViewById(rootView, id);
+      if (layoutNonStriker == null) {
+        break missingId;
+      }
+
       id = R.id.tvBowlerFigures;
       TextView tvBowlerFigures = ViewBindings.findChildViewById(rootView, id);
       if (tvBowlerFigures == null) {
@@ -400,9 +410,9 @@ public final class ActivityScoringBinding implements ViewBinding {
       return new ActivityScoringBinding((LinearLayout) rootView, btnAddPlayer, btnBack, btnBye,
           btnChangeBowler, btnEditBalls, btnNoBall, btnRetire, btnRun0, btnRun1, btnRun1D, btnRun2,
           btnRun2D, btnRun3, btnRun4, btnRun6, btnScorecard, btnSwapStrike, btnUndo, btnWicket,
-          btnWide, containerOverChips, tvBowlerFigures, tvBowlerName, tvCrr, tvFreeHitBadge,
-          tvMatchTitle, tvNonStrikerName, tvNonStrikerScore, tvOvers, tvScore, tvStrikerName,
-          tvStrikerScore, tvTargetInfo);
+          btnWide, containerOverChips, layoutNonStriker, tvBowlerFigures, tvBowlerName, tvCrr,
+          tvFreeHitBadge, tvMatchTitle, tvNonStrikerName, tvNonStrikerScore, tvOvers, tvScore,
+          tvStrikerName, tvStrikerScore, tvTargetInfo);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

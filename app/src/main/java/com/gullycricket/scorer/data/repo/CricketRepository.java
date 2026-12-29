@@ -72,6 +72,21 @@ public class CricketRepository {
         return matchDao.getAllMatchesLive();
     }
 
+    public LiveData<List<PlayerEntity>> getAllPlayersLive() {
+        return playerDao.getAllPlayersLive();
+    }
+
+    public LiveData<List<PlayerEntity>> getActivePlayersLive() {
+        return playerDao.getActivePlayersLive();
+    }
+
+    public void setPlayerArchived(long playerId, boolean archived, Runnable onDone) {
+        ioExecutor.execute(() -> {
+            playerDao.setArchived(playerId, archived);
+            if (onDone != null) onDone.run();
+        });
+    }
+
     public LiveData<MatchEntity> getMatchLive(long matchId) {
         return matchDao.getMatchByIdLive(matchId);
     }

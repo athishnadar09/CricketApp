@@ -91,13 +91,8 @@ public class ScoringActivity extends AppCompatActivity {
         binding.btnBye.setOnClickListener(v -> showByeDialog());
         binding.btnWicket.setOnClickListener(v -> showWicketDialog());
 
-        binding.btnSwapStrike.setOnClickListener(v -> {
-            if (!canScore()) return;
-            BallEventEntity ev = new BallEventEntity();
-            ev.inningsId = activeInnings.id;
-            ev.eventType = BallEventEntity.EVENT_SWAP_STRIKE;
-            repository.appendEvent(ev, null);
-        });
+        binding.btnSwapStrike.setOnClickListener(v -> performSwapStrike());
+        binding.layoutNonStriker.setOnClickListener(v -> performSwapStrike());
 
         binding.btnRetire.setOnClickListener(v -> showRetireDialog());
         binding.btnChangeBowler.setOnClickListener(v -> showBowlerPickerDialog(false));
@@ -249,6 +244,7 @@ public class ScoringActivity extends AppCompatActivity {
         // Handle prompts only after events for the active innings have actually loaded
         boolean eventsReady = eventsLoadedForInningsId == activeInnings.id;
         boolean matchCompleted = MatchEntity.STATUS_COMPLETED.equals(currentMatch.status);
+        binding.btnSwapStrike.setEnabled(!currentState.isInningsOver && !matchCompleted && currentState.nonStrikerId != 0);
         if (eventsReady && !matchCompleted) {
             if (currentState.isInningsOver && !promptedInningsEnd) {
                 promptedInningsEnd = true;
@@ -259,6 +255,23 @@ public class ScoringActivity extends AppCompatActivity {
                 showBowlerPickerDialog(true);
             }
         }
+    }
+
+    private void performSwapStrike() {
+        if (currentMatch == null || activeInnings == null || currentState == null) return;
+        if (currentState.isInningsOver || MatchEntity.STATUS_COMPLETED.equals(currentMatch.status)) return;
+        if (currentState.nonStrikerId == 0) {
+            Toast.makeText(this, "Only one batter at the crease", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        BatterStats newStriker = currentState.getNonStrikerStats();
+        String newStrikerName = newStriker != null ? newStriker.playerName : "Batter";
+
+        BallEventEntity ev = new BallEventEntity();
+        ev.inningsId = activeInnings.id;
+        ev.eventType = BallEventEntity.EVENT_SWAP_STRIKE;
+        repository.appendEvent(ev, () -> runOnUiThread(() ->
+                Toast.makeText(this, "Strike swapped → ★ " + newStrikerName, Toast.LENGTH_SHORT).show()));
     }
 
     private boolean canScore() {

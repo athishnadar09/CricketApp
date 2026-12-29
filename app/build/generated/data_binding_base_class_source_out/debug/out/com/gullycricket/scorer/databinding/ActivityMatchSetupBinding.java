@@ -42,10 +42,16 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
   public final MaterialButton btnFlipCoin;
 
   @NonNull
+  public final MaterialButton btnRematchLastTeams;
+
+  @NonNull
   public final MaterialButton btnStartMatch;
 
   @NonNull
   public final LinearLayout containerPlayers;
+
+  @NonNull
+  public final LinearLayout containerSavedPlayers;
 
   @NonNull
   public final TextInputEditText etBallsPerOver;
@@ -61,6 +67,9 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
 
   @NonNull
   public final TextInputEditText etPlayerName;
+
+  @NonNull
+  public final TextInputEditText etSearchSaved;
 
   @NonNull
   public final TextInputEditText etTeamAName;
@@ -125,13 +134,15 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
   private ActivityMatchSetupBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnAddCommon, @NonNull MaterialButton btnAddToA,
       @NonNull MaterialButton btnAddToB, @NonNull MaterialButton btnBack,
-      @NonNull MaterialButton btnFlipCoin, @NonNull MaterialButton btnStartMatch,
-      @NonNull LinearLayout containerPlayers, @NonNull TextInputEditText etBallsPerOver,
+      @NonNull MaterialButton btnFlipCoin, @NonNull MaterialButton btnRematchLastTeams,
+      @NonNull MaterialButton btnStartMatch, @NonNull LinearLayout containerPlayers,
+      @NonNull LinearLayout containerSavedPlayers, @NonNull TextInputEditText etBallsPerOver,
       @NonNull TextInputEditText etMaxOversPerBowler, @NonNull EditText etNoBallRuns,
       @NonNull TextInputEditText etOvers, @NonNull TextInputEditText etPlayerName,
-      @NonNull TextInputEditText etTeamAName, @NonNull TextInputEditText etTeamBName,
-      @NonNull EditText etWideRuns, @NonNull RadioButton rbBatFirst,
-      @NonNull RadioButton rbBowlFirst, @NonNull RadioButton rbTossA, @NonNull RadioButton rbTossB,
+      @NonNull TextInputEditText etSearchSaved, @NonNull TextInputEditText etTeamAName,
+      @NonNull TextInputEditText etTeamBName, @NonNull EditText etWideRuns,
+      @NonNull RadioButton rbBatFirst, @NonNull RadioButton rbBowlFirst,
+      @NonNull RadioButton rbTossA, @NonNull RadioButton rbTossB,
       @NonNull RadioGroup rgTossDecision, @NonNull RadioGroup rgTossWinner,
       @NonNull Spinner spBowler, @NonNull Spinner spNonStriker, @NonNull Spinner spStriker,
       @NonNull MaterialSwitch swFreeHit, @NonNull MaterialSwitch swLastManBatting,
@@ -144,13 +155,16 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
     this.btnAddToB = btnAddToB;
     this.btnBack = btnBack;
     this.btnFlipCoin = btnFlipCoin;
+    this.btnRematchLastTeams = btnRematchLastTeams;
     this.btnStartMatch = btnStartMatch;
     this.containerPlayers = containerPlayers;
+    this.containerSavedPlayers = containerSavedPlayers;
     this.etBallsPerOver = etBallsPerOver;
     this.etMaxOversPerBowler = etMaxOversPerBowler;
     this.etNoBallRuns = etNoBallRuns;
     this.etOvers = etOvers;
     this.etPlayerName = etPlayerName;
+    this.etSearchSaved = etSearchSaved;
     this.etTeamAName = etTeamAName;
     this.etTeamBName = etTeamBName;
     this.etWideRuns = etWideRuns;
@@ -230,6 +244,12 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnRematchLastTeams;
+      MaterialButton btnRematchLastTeams = ViewBindings.findChildViewById(rootView, id);
+      if (btnRematchLastTeams == null) {
+        break missingId;
+      }
+
       id = R.id.btnStartMatch;
       MaterialButton btnStartMatch = ViewBindings.findChildViewById(rootView, id);
       if (btnStartMatch == null) {
@@ -239,6 +259,12 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
       id = R.id.containerPlayers;
       LinearLayout containerPlayers = ViewBindings.findChildViewById(rootView, id);
       if (containerPlayers == null) {
+        break missingId;
+      }
+
+      id = R.id.containerSavedPlayers;
+      LinearLayout containerSavedPlayers = ViewBindings.findChildViewById(rootView, id);
+      if (containerSavedPlayers == null) {
         break missingId;
       }
 
@@ -269,6 +295,12 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
       id = R.id.etPlayerName;
       TextInputEditText etPlayerName = ViewBindings.findChildViewById(rootView, id);
       if (etPlayerName == null) {
+        break missingId;
+      }
+
+      id = R.id.etSearchSaved;
+      TextInputEditText etSearchSaved = ViewBindings.findChildViewById(rootView, id);
+      if (etSearchSaved == null) {
         break missingId;
       }
 
@@ -393,11 +425,12 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
       }
 
       return new ActivityMatchSetupBinding((LinearLayout) rootView, btnAddCommon, btnAddToA,
-          btnAddToB, btnBack, btnFlipCoin, btnStartMatch, containerPlayers, etBallsPerOver,
-          etMaxOversPerBowler, etNoBallRuns, etOvers, etPlayerName, etTeamAName, etTeamBName,
-          etWideRuns, rbBatFirst, rbBowlFirst, rbTossA, rbTossB, rgTossDecision, rgTossWinner,
-          spBowler, spNonStriker, spStriker, swFreeHit, swLastManBatting, swNoBallRebowl,
-          swSixIsOut, swStrikeOn1D, swWideRebowl, tvRosterSummary, tvTossSummary);
+          btnAddToB, btnBack, btnFlipCoin, btnRematchLastTeams, btnStartMatch, containerPlayers,
+          containerSavedPlayers, etBallsPerOver, etMaxOversPerBowler, etNoBallRuns, etOvers,
+          etPlayerName, etSearchSaved, etTeamAName, etTeamBName, etWideRuns, rbBatFirst,
+          rbBowlFirst, rbTossA, rbTossB, rgTossDecision, rgTossWinner, spBowler, spNonStriker,
+          spStriker, swFreeHit, swLastManBatting, swNoBallRebowl, swSixIsOut, swStrikeOn1D,
+          swWideRebowl, tvRosterSummary, tvTossSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -3,10 +3,13 @@ package com.gullycricket.scorer.ui.setup;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,13 +20,18 @@ import com.gullycricket.scorer.R;
 import com.gullycricket.scorer.data.entity.InningsEntity;
 import com.gullycricket.scorer.data.entity.MatchEntity;
 import com.gullycricket.scorer.data.entity.MatchPlayerEntity;
+import com.gullycricket.scorer.data.entity.PlayerEntity;
 import com.gullycricket.scorer.data.model.HouseRules;
+import com.gullycricket.scorer.data.model.MatchPlayerWithDetails;
 import com.gullycricket.scorer.data.repo.CricketRepository;
 import com.gullycricket.scorer.databinding.ActivityMatchSetupBinding;
 import com.gullycricket.scorer.ui.scoring.ScoringActivity;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 public class MatchSetupActivity extends AppCompatActivity {
 
@@ -42,6 +50,9 @@ public class MatchSetupActivity extends AppCompatActivity {
     private final List<DraftPlayer> roster = new ArrayList<>();
     private final List<DraftPlayer> battingCandidates = new ArrayList<>();
     private final List<DraftPlayer> bowlingCandidates = new ArrayList<>();
+    private final List<PlayerEntity> allLibraryPlayers = new ArrayList<>();
+    private MatchEntity lastMatchForRematch;
+    private List<MatchPlayerWithDetails> lastMatchPlayersForRematch = new ArrayList<>();
     private String tossCallerTeam = "";
     private String tossCall = "";
     private String tossCoinResult = "";
@@ -128,6 +139,140 @@ public class MatchSetupActivity extends AppCompatActivity {
 
         binding.btnStartMatch.setOnClickListener(v -> startMatch());
 
+        binding.etSearchSaved.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                refreshSavedPlayersPicker();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+
+        binding.btnRematchLastTeams.setOnClickListener(v -> applyRematchLastTeams());
+
+        repository.getAllPlayersLive().observe(this, list -> {
+            allLibraryPlayers.clear();
+            if (list != null) allLibraryPlayers.addAll(list);
+            refreshSavedPlayersPicker();
+        });
+
+        loadLastMatchForRematch();
+        refreshRosterView();
+    }
+
+    private void loadLastMatchForRematch() {
+        repository.getIoExecutor().execute(() -> {
+            List<MatchEntity> matches = repository.getMatchDao().getAllMatchesSync();
+            if (matches == null || matches.isEmpty()) return;
+            MatchEntity latest = matches.get(0);
+            List<MatchPlayerWithDetails> latestPlayers = repository.getMatchDao().getMatchPlayersSync(latest.id);
+            if (latestPlayers == null || latestPlayers.isEmpty()) return;
+            lastMatchForRematch = latest;
+            lastMatchPlayersForRematch = latestPlayers;
+            runOnUiThread(() -> binding.btnRematchLastTeams.setVisibility(View.VISIBLE));
+        });
+    }
+
+    private void applyRematchLastTeams() {
+        if (lastMatchForRematch == null) return;
+        binding.etTeamAName.setText(lastMatchForRematch.teamAName);
+        binding.etTeamBName.setText(lastMatchForRematch.teamBName);
+
+        Set<Long> archivedIds = new HashSet<>();
+        for (PlayerEntity pe : allLibraryPlayers) {
+            if (pe.isArchived) archivedIds.add(pe.id);
+        }
+
+        roster.clear();
+        int skippedArchived = 0;
+        for (MatchPlayerWithDetails mp : lastMatchPlayersForRematch) {
+            if (archivedIds.contains(mp.playerId)) {
+                skippedArchived++;
+                continue;
+            }
+            roster.add(new DraftPlayer(mp.playerName, mp.teamSide));
+        }
+
+        refreshRosterView();
+        refreshSavedPlayersPicker();
+        String msg = "Loaded last teams (" + roster.size() + " players)"
+                + (skippedArchived > 0 ? " • " + skippedArchived + " archived skipped" : "");
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+    }
+
+    private void refreshSavedPlayersPicker() {
+        binding.containerSavedPlayers.removeAllViews();
+        String query = textOf(binding.etSearchSaved).toLowerCase(Locale.ROOT);
+        LayoutInflater inflater = LayoutInflater.from(this);
+        int shown = 0;
+
+        for (PlayerEntity pe : allLibraryPlayers) {
+            if (pe.isArchived) continue; // Archived players are hidden from team selection
+            if (!query.isEmpty()) {
+                boolean nameMatch = pe.name.toLowerCase(Locale.ROOT).contains(query);
+                boolean nickMatch = pe.nickname != null && pe.nickname.toLowerCase(Locale.ROOT).contains(query);
+                if (!nameMatch && !nickMatch) continue;
+            }
+            shown++;
+
+            View row = inflater.inflate(R.layout.item_saved_player_pick, binding.containerSavedPlayers, false);
+            TextView tvName = row.findViewById(R.id.tvSavedName);
+            CheckBox cbA = row.findViewById(R.id.cbTeamA);
+            CheckBox cbB = row.findViewById(R.id.cbTeamB);
+
+            tvName.setText(pe.getDisplayName());
+            DraftPlayer existing = findDraftByName(pe.name);
+            boolean inA = existing != null && (MatchPlayerEntity.SIDE_A.equals(existing.side) || MatchPlayerEntity.SIDE_COMMON.equals(existing.side));
+            boolean inB = existing != null && (MatchPlayerEntity.SIDE_B.equals(existing.side) || MatchPlayerEntity.SIDE_COMMON.equals(existing.side));
+
+            cbA.setChecked(inA);
+            cbB.setChecked(inB);
+
+            cbA.setOnCheckedChangeListener((b, checked) -> updateDraftFromCheckboxes(pe.name, cbA.isChecked(), cbB.isChecked()));
+            cbB.setOnCheckedChangeListener((b, checked) -> updateDraftFromCheckboxes(pe.name, cbA.isChecked(), cbB.isChecked()));
+
+            binding.containerSavedPlayers.addView(row);
+        }
+
+        if (shown == 0) {
+            TextView empty = new TextView(this);
+            empty.setText(allLibraryPlayers.isEmpty()
+                    ? "No saved players yet — add one above!"
+                    : "No matching active players.");
+            empty.setTextColor(getColor(R.color.text_secondary));
+            empty.setTextSize(12f);
+            empty.setPadding(4, 8, 4, 8);
+            binding.containerSavedPlayers.addView(empty);
+        }
+    }
+
+    private DraftPlayer findDraftByName(String name) {
+        for (DraftPlayer dp : roster) {
+            if (dp.name.equalsIgnoreCase(name)) return dp;
+        }
+        return null;
+    }
+
+    private void updateDraftFromCheckboxes(String playerName, boolean inA, boolean inB) {
+        DraftPlayer existing = findDraftByName(playerName);
+        if (!inA && !inB) {
+            if (existing != null) {
+                roster.remove(existing);
+            }
+        } else {
+            String newSide = (inA && inB)
+                    ? MatchPlayerEntity.SIDE_COMMON
+                    : (inA ? MatchPlayerEntity.SIDE_A : MatchPlayerEntity.SIDE_B);
+            if (existing != null) {
+                existing.side = newSide;
+            } else {
+                roster.add(new DraftPlayer(playerName, newSide));
+            }
+        }
         refreshRosterView();
     }
 
@@ -147,15 +292,34 @@ public class MatchSetupActivity extends AppCompatActivity {
             Toast.makeText(this, "Enter player name", Toast.LENGTH_SHORT).show();
             return;
         }
-        for (DraftPlayer p : roster) {
-            if (p.name.equalsIgnoreCase(name)) {
-                Toast.makeText(this, "Player already in roster", Toast.LENGTH_SHORT).show();
+        if (findDraftByName(name) != null) {
+            Toast.makeText(this, "Player already in roster", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // Block duplicate names against the permanent player library (including archived)
+        for (PlayerEntity pe : allLibraryPlayers) {
+            if (pe.name.equalsIgnoreCase(name)) {
+                String msg = pe.isArchived
+                        ? "Player '" + pe.name + "' is archived. Restore them from Players screen."
+                        : "Duplicate name! Pick '" + pe.name + "' from Saved Players below.";
+                Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
                 return;
             }
         }
-        roster.add(new DraftPlayer(name, side));
-        binding.etPlayerName.setText("");
-        refreshRosterView();
+
+        // Save new player permanently to the Room library immediately
+        repository.getIoExecutor().execute(() -> {
+            repository.getOrCreatePlayerSync(name);
+            runOnUiThread(() -> {
+                if (findDraftByName(name) == null) {
+                    roster.add(new DraftPlayer(name, side));
+                }
+                binding.etPlayerName.setText("");
+                refreshRosterView();
+                refreshSavedPlayersPicker();
+                Toast.makeText(this, name + " saved to library & added!", Toast.LENGTH_SHORT).show();
+            });
+        });
     }
 
     private void refreshRosterView() {
@@ -190,6 +354,7 @@ public class MatchSetupActivity extends AppCompatActivity {
             row.findViewById(R.id.btnRemovePlayer).setOnClickListener(v -> {
                 roster.remove(index);
                 refreshRosterView();
+                refreshSavedPlayersPicker();
             });
             binding.containerPlayers.addView(row);
         }
@@ -222,6 +387,7 @@ public class MatchSetupActivity extends AppCompatActivity {
                     p.side = selectedSide[0] == 0 ? MatchPlayerEntity.SIDE_A
                             : (selectedSide[0] == 1 ? MatchPlayerEntity.SIDE_B : MatchPlayerEntity.SIDE_COMMON);
                     refreshRosterView();
+                    refreshSavedPlayersPicker();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();

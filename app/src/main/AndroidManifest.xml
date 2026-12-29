@@ -39,6 +39,10 @@
             android:name=".ui.stats.PlayerStatsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.players.PlayersActivity"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

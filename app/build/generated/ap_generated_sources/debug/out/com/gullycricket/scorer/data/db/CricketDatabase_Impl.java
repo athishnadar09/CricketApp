@@ -46,10 +46,10 @@ public final class CricketDatabase_Impl extends CricketDatabase {
   @Override
   @NonNull
   protected SupportSQLiteOpenHelper createOpenHelper(@NonNull final DatabaseConfiguration config) {
-    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(2) {
+    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(3) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
-        db.execSQL("CREATE TABLE IF NOT EXISTS `players` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `players` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `nickname` TEXT, `photoPath` TEXT, `battingStyle` TEXT, `bowlingStyle` TEXT, `isArchived` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `matches` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `teamAName` TEXT NOT NULL, `teamBName` TEXT NOT NULL, `totalOvers` INTEGER NOT NULL, `ballsPerOver` INTEGER NOT NULL, `maxOversPerBowler` INTEGER NOT NULL, `tossWinnerTeam` TEXT, `tossDecision` TEXT, `tossCallerTeam` TEXT, `tossCall` TEXT, `tossCoinResult` TEXT, `status` TEXT NOT NULL, `winnerSummary` TEXT, `manOfTheMatchOverridePlayerId` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `completedAt` INTEGER NOT NULL, `strikeChangesOn1D` INTEGER, `wideRuns` INTEGER, `wideRebowl` INTEGER, `noBallRuns` INTEGER, `noBallRebowl` INTEGER, `freeHitEnabled` INTEGER, `lastManBatting` INTEGER, `sixIsOut` INTEGER)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `match_players` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `matchId` INTEGER NOT NULL, `playerId` INTEGER NOT NULL, `teamSide` TEXT NOT NULL, `battingOrderA` INTEGER NOT NULL, `battingOrderB` INTEGER NOT NULL, FOREIGN KEY(`matchId`) REFERENCES `matches`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`playerId`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_match_players_matchId` ON `match_players` (`matchId`)");
@@ -59,7 +59,7 @@ public final class CricketDatabase_Impl extends CricketDatabase {
         db.execSQL("CREATE TABLE IF NOT EXISTS `ball_events` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inningsId` INTEGER NOT NULL, `sequenceNumber` INTEGER NOT NULL, `eventType` TEXT NOT NULL, `strikerId` INTEGER NOT NULL, `nonStrikerId` INTEGER NOT NULL, `bowlerId` INTEGER NOT NULL, `runsScored` INTEGER NOT NULL, `isDeclared` INTEGER NOT NULL, `extraType` TEXT NOT NULL, `extraRuns` INTEGER NOT NULL, `isWicket` INTEGER NOT NULL, `wicketType` TEXT, `dismissedPlayerId` INTEGER NOT NULL, `fielderId` INTEGER NOT NULL, `newPlayerId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, FOREIGN KEY(`inningsId`) REFERENCES `innings`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_ball_events_inningsId` ON `ball_events` (`inningsId`)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5921a2d1afd7328d9025b017ed6b47a2')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd601826f8d3ef4e9503f8f1fb9d81194')");
       }
 
       @Override
@@ -113,9 +113,14 @@ public final class CricketDatabase_Impl extends CricketDatabase {
       @NonNull
       public RoomOpenHelper.ValidationResult onValidateSchema(
           @NonNull final SupportSQLiteDatabase db) {
-        final HashMap<String, TableInfo.Column> _columnsPlayers = new HashMap<String, TableInfo.Column>(3);
+        final HashMap<String, TableInfo.Column> _columnsPlayers = new HashMap<String, TableInfo.Column>(8);
         _columnsPlayers.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsPlayers.put("name", new TableInfo.Column("name", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsPlayers.put("nickname", new TableInfo.Column("nickname", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsPlayers.put("photoPath", new TableInfo.Column("photoPath", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsPlayers.put("battingStyle", new TableInfo.Column("battingStyle", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsPlayers.put("bowlingStyle", new TableInfo.Column("bowlingStyle", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsPlayers.put("isArchived", new TableInfo.Column("isArchived", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsPlayers.put("createdAt", new TableInfo.Column("createdAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         final HashSet<TableInfo.ForeignKey> _foreignKeysPlayers = new HashSet<TableInfo.ForeignKey>(0);
         final HashSet<TableInfo.Index> _indicesPlayers = new HashSet<TableInfo.Index>(0);
@@ -233,7 +238,7 @@ public final class CricketDatabase_Impl extends CricketDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "5921a2d1afd7328d9025b017ed6b47a2", "a9a4f8e5116fdf707df2d45c54e2d699");
+    }, "d601826f8d3ef4e9503f8f1fb9d81194", "6dc38c91421b225bf0a225765aec6dfc");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;

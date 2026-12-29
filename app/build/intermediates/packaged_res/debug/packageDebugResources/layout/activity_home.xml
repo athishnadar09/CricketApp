@@ -133,6 +133,23 @@
         android:layout_height="14dp" />
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPlayers"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/players"
+        android:textColor="@color/text_primary"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:cornerRadius="16dp"
+        app:strokeColor="@color/border_subtle"
+        app:strokeWidth="1.5dp" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="14dp" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnPlayerStats"
         style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
