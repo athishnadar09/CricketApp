@@ -14,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.LiveData;
 
 import com.gullycricket.scorer.R;
 import com.gullycricket.scorer.data.entity.BallEventEntity;
@@ -51,6 +52,8 @@ public class ScoringActivity extends AppCompatActivity {
     private InningsState currentState;
 
     private long observedInningsId = -1;
+    private long eventsLoadedForInningsId = -1;
+    private LiveData<List<BallEventEntity>> currentEventsLiveData;
     private boolean promptedInningsEnd = false;
 
     @Override
@@ -132,10 +135,23 @@ public class ScoringActivity extends AppCompatActivity {
                 InningsEntity latest = inningsList.get(inningsList.size() - 1);
                 activeInnings = latest;
                 if (latest.id != observedInningsId) {
+                    if (currentEventsLiveData != null) {
+                        currentEventsLiveData.removeObservers(this);
+                    }
                     observedInningsId = latest.id;
+                    eventsLoadedForInningsId = -1;
+                    currentEvents = new ArrayList<>();
+                    currentState = null;
                     promptedInningsEnd = false;
-                    repository.getEventsForInningsLive(latest.id).observe(this, events -> {
+
+                    final long targetInningsId = latest.id;
+                    currentEventsLiveData = repository.getEventsForInningsLive(targetInningsId);
+                    currentEventsLiveData.observe(this, events -> {
+                        if (activeInnings == null || activeInnings.id != targetInningsId) {
+                            return;
+                        }
                         currentEvents = events != null ? events : new ArrayList<>();
+                        eventsLoadedForInningsId = targetInningsId;
                         recomputeAndRender();
                     });
                 }
@@ -230,14 +246,18 @@ public class ScoringActivity extends AppCompatActivity {
                     bowler.wickets));
         }
 
-        // Handle prompts
-        if (currentState.isInningsOver && !promptedInningsEnd) {
-            promptedInningsEnd = true;
-            handleInningsOver();
-        } else if (!currentState.isInningsOver && currentState.needsNewBatter) {
-            showNextBatterDialog(false);
-        } else if (!currentState.isInningsOver && currentState.needsNewBowler) {
-            showBowlerPickerDialog(true);
+        // Handle prompts only after events for the active innings have actually loaded
+        boolean eventsReady = eventsLoadedForInningsId == activeInnings.id;
+        boolean matchCompleted = MatchEntity.STATUS_COMPLETED.equals(currentMatch.status);
+        if (eventsReady && !matchCompleted) {
+            if (currentState.isInningsOver && !promptedInningsEnd) {
+                promptedInningsEnd = true;
+                handleInningsOver();
+            } else if (!currentState.isInningsOver && currentState.needsNewBatter) {
+                showNextBatterDialog(false);
+            } else if (!currentState.isInningsOver && currentState.needsNewBowler) {
+                showBowlerPickerDialog(true);
+            }
         }
     }
 
@@ -351,10 +371,47 @@ public class ScoringActivity extends AppCompatActivity {
                     }
                     if (BallEventEntity.WICKET_RUN_OUT.equals(type) && currentState.nonStrikerId != 0) {
                         showRunOutDetailsDialog();
+                    } else if (needsFielder(type)) {
+                        showFielderPickerDialog(type, currentState.strikerId, 0);
                     } else {
-                        commitWicketEvent(type, currentState.strikerId, 0);
+                        commitWicketEvent(type, currentState.strikerId, 0, 0);
                     }
                 })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private boolean needsFielder(String wicketType) {
+        return BallEventEntity.WICKET_CAUGHT.equals(wicketType)
+                || BallEventEntity.WICKET_ONE_TIP_ONE_HAND.equals(wicketType)
+                || BallEventEntity.WICKET_STUMPED.equals(wicketType)
+                || BallEventEntity.WICKET_RUN_OUT.equals(wicketType);
+    }
+
+    private void showFielderPickerDialog(String wicketType, long dismissedId, int runsBeforeOut) {
+        List<MatchPlayerWithDetails> fielders = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        for (MatchPlayerWithDetails p : matchPlayers) {
+            if (!p.playsForTeam(activeInnings.bowlingTeam)) continue;
+            fielders.add(p);
+            names.add(p.playerName);
+        }
+        if (fielders.isEmpty()) {
+            commitWicketEvent(wicketType, dismissedId, runsBeforeOut, 0);
+            return;
+        }
+        String title = BallEventEntity.WICKET_STUMPED.equals(wicketType)
+                ? "Who stumped the batter?"
+                : (BallEventEntity.WICKET_RUN_OUT.equals(wicketType)
+                    ? "Fielder (Run Out)"
+                    : "Who took the catch?");
+
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setItems(names.toArray(new String[0]), (d, which) ->
+                        commitWicketEvent(wicketType, dismissedId, runsBeforeOut, fielders.get(which).playerId))
+                .setNeutralButton("Skip", (d, w) ->
+                        commitWicketEvent(wicketType, dismissedId, runsBeforeOut, 0))
                 .setNegativeButton("Cancel", null)
                 .show();
     }
@@ -376,14 +433,14 @@ public class ScoringActivity extends AppCompatActivity {
                     String[] runOpts = {"0 runs", "1 run", "2 runs", "3 runs"};
                     new AlertDialog.Builder(this)
                             .setTitle("Runs completed before Run Out?")
-                            .setItems(runOpts, (d2, r) -> commitWicketEvent(BallEventEntity.WICKET_RUN_OUT, outId, r))
+                            .setItems(runOpts, (d2, r) -> showFielderPickerDialog(BallEventEntity.WICKET_RUN_OUT, outId, r))
                             .show();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
-    private void commitWicketEvent(String wicketType, long dismissedId, int runsBeforeOut) {
+    private void commitWicketEvent(String wicketType, long dismissedId, int runsBeforeOut, long fielderId) {
         BallEventEntity ev = new BallEventEntity();
         ev.inningsId = activeInnings.id;
         ev.eventType = BallEventEntity.EVENT_DELIVERY;
@@ -395,6 +452,7 @@ public class ScoringActivity extends AppCompatActivity {
         ev.isWicket = true;
         ev.wicketType = wicketType;
         ev.dismissedPlayerId = dismissedId;
+        ev.fielderId = fielderId;
         repository.appendEvent(ev, null);
     }
 
@@ -680,24 +738,30 @@ public class ScoringActivity extends AppCompatActivity {
     }
 
     private void finalizeMatch() {
+        final InningsEntity inn2Snapshot = activeInnings;
+        if (inn2Snapshot == null || inningsList.isEmpty()) return;
+        final InningsEntity inn1Snapshot = inningsList.get(0);
+        if (inn1Snapshot.id == inn2Snapshot.id) return;
+
         repository.getIoExecutor().execute(() -> {
-            activeInnings.isCompleted = true;
-            repository.getInningsDao().update(activeInnings);
+            inn2Snapshot.isCompleted = true;
+            repository.getInningsDao().update(inn2Snapshot);
 
-            InningsEntity inn1 = inningsList.get(0);
-            List<BallEventEntity> ev1 = repository.getBallEventDao().getEventsForInningsSync(inn1.id);
-            InningsState state1 = MatchStateEngine.replay(currentMatch, inn1, matchPlayers, ev1);
+            List<BallEventEntity> ev1 = repository.getBallEventDao().getEventsForInningsSync(inn1Snapshot.id);
+            List<BallEventEntity> ev2 = repository.getBallEventDao().getEventsForInningsSync(inn2Snapshot.id);
+            InningsState state1 = MatchStateEngine.replay(currentMatch, inn1Snapshot, matchPlayers, ev1);
+            InningsState state2 = MatchStateEngine.replay(currentMatch, inn2Snapshot, matchPlayers, ev2);
 
-            String bat1Name = MatchEntity.TEAM_A.equals(inn1.battingTeam) ? currentMatch.teamAName : currentMatch.teamBName;
-            String bat2Name = MatchEntity.TEAM_A.equals(activeInnings.battingTeam) ? currentMatch.teamAName : currentMatch.teamBName;
+            String bat1Name = MatchEntity.TEAM_A.equals(inn1Snapshot.battingTeam) ? currentMatch.teamAName : currentMatch.teamBName;
+            String bat2Name = MatchEntity.TEAM_A.equals(inn2Snapshot.battingTeam) ? currentMatch.teamAName : currentMatch.teamBName;
 
             int bat2Roster = 0;
             for (MatchPlayerWithDetails p : matchPlayers) {
-                if (p.playsForTeam(activeInnings.battingTeam)) bat2Roster++;
+                if (p.playsForTeam(inn2Snapshot.battingTeam)) bat2Roster++;
             }
 
             String summary = MatchStateEngine.computeMatchResult(
-                    currentMatch, state1, currentState, bat1Name, bat2Name, bat2Roster);
+                    currentMatch, state1, state2, bat1Name, bat2Name, bat2Roster);
 
             currentMatch.status = MatchEntity.STATUS_COMPLETED;
             currentMatch.winnerSummary = summary;
@@ -716,7 +780,15 @@ public class ScoringActivity extends AppCompatActivity {
                     })
                     .setNegativeButton("Undo Last Ball", (d, w) -> {
                         promptedInningsEnd = false;
-                        repository.undoLastEvent(activeInnings.id, null);
+                        repository.getIoExecutor().execute(() -> {
+                            currentMatch.status = MatchEntity.STATUS_IN_PROGRESS;
+                            currentMatch.winnerSummary = "";
+                            currentMatch.completedAt = 0;
+                            repository.getMatchDao().updateMatch(currentMatch);
+                            inn2Snapshot.isCompleted = false;
+                            repository.getInningsDao().update(inn2Snapshot);
+                            repository.undoLastEvent(inn2Snapshot.id, null);
+                        });
                     })
                     .show());
         });

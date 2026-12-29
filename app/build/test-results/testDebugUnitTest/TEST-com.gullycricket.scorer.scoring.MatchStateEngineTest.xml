@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.gullycricket.scorer.scoring.MatchStateEngineTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-29T14:44:13.966Z" hostname="ATHISH" time="0.005">
+  <properties/>
+  <testcase name="testWideAndNoBallRebowlAndFreeHit" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.0"/>
+  <testcase name="test1DRuleOnAndOff" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.001"/>
+  <testcase name="testTargetAndRequiredRunRate" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.0"/>
+  <testcase name="testLastManBatting" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.001"/>
+  <testcase name="testBasicOverAndMaidenAndStrikeRotation" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.0"/>
+  <testcase name="testUndoAndEditPastBallRecalculatesEverything" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.001"/>
+  <testcase name="testRunOutAllowedOnFreeHit" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.0"/>
+  <testcase name="testSixIsOutRule" classname="com.gullycricket.scorer.scoring.MatchStateEngineTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

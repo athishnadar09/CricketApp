@@ -40,7 +40,7 @@ public final class BallEventDao_Impl implements BallEventDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `ball_events` (`id`,`inningsId`,`sequenceNumber`,`eventType`,`strikerId`,`nonStrikerId`,`bowlerId`,`runsScored`,`isDeclared`,`extraType`,`extraRuns`,`isWicket`,`wicketType`,`dismissedPlayerId`,`newPlayerId`,`timestamp`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `ball_events` (`id`,`inningsId`,`sequenceNumber`,`eventType`,`strikerId`,`nonStrikerId`,`bowlerId`,`runsScored`,`isDeclared`,`extraType`,`extraRuns`,`isWicket`,`wicketType`,`dismissedPlayerId`,`fielderId`,`newPlayerId`,`timestamp`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -74,8 +74,9 @@ public final class BallEventDao_Impl implements BallEventDao {
           statement.bindString(13, entity.wicketType);
         }
         statement.bindLong(14, entity.dismissedPlayerId);
-        statement.bindLong(15, entity.newPlayerId);
-        statement.bindLong(16, entity.timestamp);
+        statement.bindLong(15, entity.fielderId);
+        statement.bindLong(16, entity.newPlayerId);
+        statement.bindLong(17, entity.timestamp);
       }
     };
     this.__deletionAdapterOfBallEventEntity = new EntityDeletionOrUpdateAdapter<BallEventEntity>(__db) {
@@ -95,7 +96,7 @@ public final class BallEventDao_Impl implements BallEventDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `ball_events` SET `id` = ?,`inningsId` = ?,`sequenceNumber` = ?,`eventType` = ?,`strikerId` = ?,`nonStrikerId` = ?,`bowlerId` = ?,`runsScored` = ?,`isDeclared` = ?,`extraType` = ?,`extraRuns` = ?,`isWicket` = ?,`wicketType` = ?,`dismissedPlayerId` = ?,`newPlayerId` = ?,`timestamp` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `ball_events` SET `id` = ?,`inningsId` = ?,`sequenceNumber` = ?,`eventType` = ?,`strikerId` = ?,`nonStrikerId` = ?,`bowlerId` = ?,`runsScored` = ?,`isDeclared` = ?,`extraType` = ?,`extraRuns` = ?,`isWicket` = ?,`wicketType` = ?,`dismissedPlayerId` = ?,`fielderId` = ?,`newPlayerId` = ?,`timestamp` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -129,9 +130,10 @@ public final class BallEventDao_Impl implements BallEventDao {
           statement.bindString(13, entity.wicketType);
         }
         statement.bindLong(14, entity.dismissedPlayerId);
-        statement.bindLong(15, entity.newPlayerId);
-        statement.bindLong(16, entity.timestamp);
-        statement.bindLong(17, entity.id);
+        statement.bindLong(15, entity.fielderId);
+        statement.bindLong(16, entity.newPlayerId);
+        statement.bindLong(17, entity.timestamp);
+        statement.bindLong(18, entity.id);
       }
     };
   }
@@ -199,6 +201,7 @@ public final class BallEventDao_Impl implements BallEventDao {
           final int _cursorIndexOfIsWicket = CursorUtil.getColumnIndexOrThrow(_cursor, "isWicket");
           final int _cursorIndexOfWicketType = CursorUtil.getColumnIndexOrThrow(_cursor, "wicketType");
           final int _cursorIndexOfDismissedPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "dismissedPlayerId");
+          final int _cursorIndexOfFielderId = CursorUtil.getColumnIndexOrThrow(_cursor, "fielderId");
           final int _cursorIndexOfNewPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "newPlayerId");
           final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
           final List<BallEventEntity> _result = new ArrayList<BallEventEntity>(_cursor.getCount());
@@ -235,6 +238,7 @@ public final class BallEventDao_Impl implements BallEventDao {
               _item.wicketType = _cursor.getString(_cursorIndexOfWicketType);
             }
             _item.dismissedPlayerId = _cursor.getLong(_cursorIndexOfDismissedPlayerId);
+            _item.fielderId = _cursor.getLong(_cursorIndexOfFielderId);
             _item.newPlayerId = _cursor.getLong(_cursorIndexOfNewPlayerId);
             _item.timestamp = _cursor.getLong(_cursorIndexOfTimestamp);
             _result.add(_item);
@@ -275,6 +279,7 @@ public final class BallEventDao_Impl implements BallEventDao {
       final int _cursorIndexOfIsWicket = CursorUtil.getColumnIndexOrThrow(_cursor, "isWicket");
       final int _cursorIndexOfWicketType = CursorUtil.getColumnIndexOrThrow(_cursor, "wicketType");
       final int _cursorIndexOfDismissedPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "dismissedPlayerId");
+      final int _cursorIndexOfFielderId = CursorUtil.getColumnIndexOrThrow(_cursor, "fielderId");
       final int _cursorIndexOfNewPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "newPlayerId");
       final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
       final List<BallEventEntity> _result = new ArrayList<BallEventEntity>(_cursor.getCount());
@@ -311,6 +316,7 @@ public final class BallEventDao_Impl implements BallEventDao {
           _item.wicketType = _cursor.getString(_cursorIndexOfWicketType);
         }
         _item.dismissedPlayerId = _cursor.getLong(_cursorIndexOfDismissedPlayerId);
+        _item.fielderId = _cursor.getLong(_cursorIndexOfFielderId);
         _item.newPlayerId = _cursor.getLong(_cursorIndexOfNewPlayerId);
         _item.timestamp = _cursor.getLong(_cursorIndexOfTimestamp);
         _result.add(_item);
@@ -345,6 +351,7 @@ public final class BallEventDao_Impl implements BallEventDao {
       final int _cursorIndexOfIsWicket = CursorUtil.getColumnIndexOrThrow(_cursor, "isWicket");
       final int _cursorIndexOfWicketType = CursorUtil.getColumnIndexOrThrow(_cursor, "wicketType");
       final int _cursorIndexOfDismissedPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "dismissedPlayerId");
+      final int _cursorIndexOfFielderId = CursorUtil.getColumnIndexOrThrow(_cursor, "fielderId");
       final int _cursorIndexOfNewPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "newPlayerId");
       final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
       final BallEventEntity _result;
@@ -380,6 +387,7 @@ public final class BallEventDao_Impl implements BallEventDao {
           _result.wicketType = _cursor.getString(_cursorIndexOfWicketType);
         }
         _result.dismissedPlayerId = _cursor.getLong(_cursorIndexOfDismissedPlayerId);
+        _result.fielderId = _cursor.getLong(_cursorIndexOfFielderId);
         _result.newPlayerId = _cursor.getLong(_cursorIndexOfNewPlayerId);
         _result.timestamp = _cursor.getLong(_cursorIndexOfTimestamp);
       } else {
@@ -435,6 +443,7 @@ public final class BallEventDao_Impl implements BallEventDao {
       final int _cursorIndexOfIsWicket = CursorUtil.getColumnIndexOrThrow(_cursor, "isWicket");
       final int _cursorIndexOfWicketType = CursorUtil.getColumnIndexOrThrow(_cursor, "wicketType");
       final int _cursorIndexOfDismissedPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "dismissedPlayerId");
+      final int _cursorIndexOfFielderId = CursorUtil.getColumnIndexOrThrow(_cursor, "fielderId");
       final int _cursorIndexOfNewPlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "newPlayerId");
       final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
       final List<BallEventEntity> _result = new ArrayList<BallEventEntity>(_cursor.getCount());
@@ -471,6 +480,7 @@ public final class BallEventDao_Impl implements BallEventDao {
           _item.wicketType = _cursor.getString(_cursorIndexOfWicketType);
         }
         _item.dismissedPlayerId = _cursor.getLong(_cursorIndexOfDismissedPlayerId);
+        _item.fielderId = _cursor.getLong(_cursorIndexOfFielderId);
         _item.newPlayerId = _cursor.getLong(_cursorIndexOfNewPlayerId);
         _item.timestamp = _cursor.getLong(_cursorIndexOfTimestamp);
         _result.add(_item);

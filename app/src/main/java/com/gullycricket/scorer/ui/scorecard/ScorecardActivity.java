@@ -1,5 +1,6 @@
 package com.gullycricket.scorer.ui.scorecard;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -14,6 +15,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
+import com.google.android.material.button.MaterialButton;
 import com.gullycricket.scorer.R;
 import com.gullycricket.scorer.data.entity.BallEventEntity;
 import com.gullycricket.scorer.data.entity.InningsEntity;
@@ -25,12 +27,16 @@ import com.gullycricket.scorer.scoring.BatterStats;
 import com.gullycricket.scorer.scoring.BowlerStats;
 import com.gullycricket.scorer.scoring.FallOfWicket;
 import com.gullycricket.scorer.scoring.InningsState;
+import com.gullycricket.scorer.scoring.ManOfTheMatchCalculator;
 import com.gullycricket.scorer.scoring.MatchStateEngine;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class ScorecardActivity extends AppCompatActivity {
 
@@ -65,23 +71,179 @@ public class ScorecardActivity extends AppCompatActivity {
             if (match == null) return;
             List<MatchPlayerWithDetails> players = repository.getMatchDao().getMatchPlayersSync(matchId);
             List<InningsEntity> inningsList = repository.getInningsDao().getInningsForMatchSync(matchId);
+            Map<Long, List<BallEventEntity>> eventsByInnings = new HashMap<>();
+
+            for (InningsEntity inn : inningsList) {
+                List<BallEventEntity> events = repository.getBallEventDao().getEventsForInningsSync(inn.id);
+                eventsByInnings.put(inn.id, events);
+            }
+
+            List<ManOfTheMatchCalculator.PlayerScore> motmRanked =
+                    ManOfTheMatchCalculator.calculate(match, players, inningsList, eventsByInnings);
 
             runOnUiThread(() -> {
                 binding.tvMatchHeader.setText(match.teamAName + " vs " + match.teamBName);
                 String banner = (match.winnerSummary != null && !match.winnerSummary.isEmpty())
                         ? match.winnerSummary : "Match In Progress";
                 binding.tvResultBanner.setText(banner);
+
+                binding.tvTossInfo.setText(formatTossText(match));
+                binding.containerMotm.removeAllViews();
+                if (!motmRanked.isEmpty()) {
+                    addMotmSection(match, motmRanked);
+                }
+
                 binding.containerInnings.removeAllViews();
             });
 
             for (InningsEntity inn : inningsList) {
-                List<BallEventEntity> events = repository.getBallEventDao().getEventsForInningsSync(inn.id);
+                List<BallEventEntity> events = eventsByInnings.get(inn.id);
                 InningsState state = MatchStateEngine.replay(match, inn, players, events);
                 String batName = MatchEntity.TEAM_A.equals(inn.battingTeam) ? match.teamAName : match.teamBName;
 
                 runOnUiThread(() -> addInningsSection(batName, inn.inningsNumber, state, match.ballsPerOver));
             }
         });
+    }
+
+    private String formatTossText(MatchEntity match) {
+        String winnerName = MatchEntity.TEAM_B.equals(match.tossWinnerTeam)
+                ? match.teamBName : match.teamAName;
+        String decision = MatchEntity.DECISION_BOWL.equals(match.tossDecision) ? "bowl" : "bat";
+        if (match.tossCall != null && !match.tossCall.isEmpty()
+                && match.tossCoinResult != null && !match.tossCoinResult.isEmpty()) {
+            String callerName = MatchEntity.TEAM_B.equals(match.tossCallerTeam)
+                    ? match.teamBName : match.teamAName;
+            String prettyCall = "HEADS".equals(match.tossCall) ? "Heads" : "Tails";
+            String prettyResult = "HEADS".equals(match.tossCoinResult) ? "Heads" : "Tails";
+            return String.format(Locale.US,
+                    "Toss: %s won (called %s, %s) and chose to %s • Caller: %s",
+                    winnerName, prettyCall, prettyResult, decision, callerName);
+        }
+        return String.format(Locale.US, "Toss: %s won the toss and chose to %s", winnerName, decision);
+    }
+
+    private void addMotmSection(MatchEntity match, List<ManOfTheMatchCalculator.PlayerScore> ranked) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackgroundColor(getColor(R.color.bg_card));
+        card.setPadding(24, 20, 24, 20);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = 12;
+        card.setLayoutParams(lp);
+
+        LinearLayout headerRow = new LinearLayout(this);
+        headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView title = new TextView(this);
+        boolean isCompleted = MatchEntity.STATUS_COMPLETED.equals(match.status);
+        title.setText(isCompleted ? "MAN OF THE MATCH" : "TOP PERFORMERS (LIVE MOTM)");
+        title.setTextColor(getColor(R.color.accent_primary));
+        title.setTextSize(13f);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        title.setLayoutParams(titleLp);
+        headerRow.addView(title);
+
+        if (isCompleted) {
+            MaterialButton btnOverride = new MaterialButton(this, null, com.google.android.material.R.attr.borderlessButtonStyle);
+            btnOverride.setText("Override");
+            btnOverride.setTextSize(12f);
+            btnOverride.setTextColor(getColor(R.color.accent_boundary));
+            btnOverride.setMinHeight(0);
+            btnOverride.setMinimumHeight(0);
+            btnOverride.setPadding(12, 4, 12, 4);
+            btnOverride.setOnClickListener(v -> showMotmOverrideDialog(match, ranked));
+            headerRow.addView(btnOverride);
+        }
+        card.addView(headerRow);
+
+        ManOfTheMatchCalculator.PlayerScore winner = ManOfTheMatchCalculator.resolveWinner(match, ranked);
+        boolean overridden = ManOfTheMatchCalculator.isOverridden(match, ranked);
+        if (winner != null) {
+            TextView tvWinner = new TextView(this);
+            String label = winner.playerName + " (" + winner.totalPoints + " pts)"
+                    + (overridden ? " • Manual Override" : "");
+            tvWinner.setText(label);
+            tvWinner.setTextColor(getColor(R.color.text_primary));
+            tvWinner.setTextSize(18f);
+            tvWinner.setTypeface(null, android.graphics.Typeface.BOLD);
+            tvWinner.setPadding(0, 4, 0, 8);
+            card.addView(tvWinner);
+        }
+
+        int topCount = Math.min(3, ranked.size());
+        for (int i = 0; i < topCount; i++) {
+            ManOfTheMatchCalculator.PlayerScore ps = ranked.get(i);
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(0, 6, 0, 6);
+
+            LinearLayout line = new LinearLayout(this);
+            line.setOrientation(LinearLayout.HORIZONTAL);
+            TextView tvName = new TextView(this);
+            String statsSuffix = ps.getStatsSummary().isEmpty() ? "" : " (" + ps.getStatsSummary() + ")";
+            tvName.setText((i + 1) + ". " + ps.playerName + statsSuffix);
+            tvName.setTextColor(getColor(R.color.text_primary));
+            tvName.setTextSize(14f);
+            tvName.setTypeface(null, i == 0 ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+            tvName.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+            TextView tvPts = new TextView(this);
+            tvPts.setText(ps.totalPoints + " pts");
+            tvPts.setTextColor(getColor(i == 0 ? R.color.accent_primary : R.color.text_secondary));
+            tvPts.setTextSize(14f);
+            tvPts.setTypeface(null, android.graphics.Typeface.BOLD);
+
+            line.addView(tvName);
+            line.addView(tvPts);
+            row.addView(line);
+
+            TextView tvBreak = new TextView(this);
+            tvBreak.setText("   " + ps.getBreakdownText());
+            tvBreak.setTextColor(getColor(R.color.text_secondary));
+            tvBreak.setTextSize(12f);
+            row.addView(tvBreak);
+
+            card.addView(row);
+        }
+
+        binding.containerMotm.addView(card);
+    }
+
+    private void showMotmOverrideDialog(MatchEntity match, List<ManOfTheMatchCalculator.PlayerScore> ranked) {
+        List<String> labels = new ArrayList<>();
+        List<Long> playerIds = new ArrayList<>();
+
+        labels.add("Auto (#1: " + ranked.get(0).playerName + " — " + ranked.get(0).totalPoints + " pts)");
+        playerIds.add(0L);
+
+        int selectedIndex = 0;
+        for (int i = 0; i < ranked.size(); i++) {
+            ManOfTheMatchCalculator.PlayerScore ps = ranked.get(i);
+            labels.add(ps.playerName + " (" + ps.totalPoints + " pts)");
+            playerIds.add(ps.playerId);
+            if (match.manOfTheMatchOverridePlayerId == ps.playerId) {
+                selectedIndex = i + 1;
+            }
+        }
+
+        final int[] chosen = {selectedIndex};
+        new AlertDialog.Builder(this)
+                .setTitle("Override Man of the Match")
+                .setSingleChoiceItems(labels.toArray(new String[0]), selectedIndex, (d, which) -> chosen[0] = which)
+                .setPositiveButton("Save", (d, w) -> {
+                    long newId = playerIds.get(chosen[0]);
+                    repository.getIoExecutor().execute(() -> {
+                        match.manOfTheMatchOverridePlayerId = newId;
+                        repository.getMatchDao().updateMatch(match);
+                        loadScorecard();
+                    });
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void addInningsSection(String teamName, int innNum, InningsState state, int bpo) {

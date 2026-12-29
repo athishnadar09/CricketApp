@@ -59,6 +59,7 @@ public class BallEventEntity {
     public boolean isWicket;
     public String wicketType;
     public long dismissedPlayerId;
+    public long fielderId;
     public long newPlayerId;
     public long timestamp;
 

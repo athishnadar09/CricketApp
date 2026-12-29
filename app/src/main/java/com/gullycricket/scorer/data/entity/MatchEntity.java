@@ -33,11 +33,15 @@ public class MatchEntity {
 
     public String tossWinnerTeam = TEAM_A;
     public String tossDecision = DECISION_BAT;
+    public String tossCallerTeam = "";
+    public String tossCall = "";
+    public String tossCoinResult = "";
 
     @NonNull
     public String status = STATUS_SETUP;
 
     public String winnerSummary = "";
+    public long manOfTheMatchOverridePlayerId;
     public long createdAt;
     public long completedAt;
 

@@ -30,6 +30,9 @@ public final class ActivityScorecardBinding implements ViewBinding {
   public final LinearLayout containerInnings;
 
   @NonNull
+  public final LinearLayout containerMotm;
+
+  @NonNull
   public final LinearLayout scorecardContent;
 
   @NonNull
@@ -38,17 +41,23 @@ public final class ActivityScorecardBinding implements ViewBinding {
   @NonNull
   public final TextView tvResultBanner;
 
+  @NonNull
+  public final TextView tvTossInfo;
+
   private ActivityScorecardBinding(@NonNull LinearLayout rootView, @NonNull MaterialButton btnBack,
       @NonNull MaterialButton btnShare, @NonNull LinearLayout containerInnings,
-      @NonNull LinearLayout scorecardContent, @NonNull TextView tvMatchHeader,
-      @NonNull TextView tvResultBanner) {
+      @NonNull LinearLayout containerMotm, @NonNull LinearLayout scorecardContent,
+      @NonNull TextView tvMatchHeader, @NonNull TextView tvResultBanner,
+      @NonNull TextView tvTossInfo) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnShare = btnShare;
     this.containerInnings = containerInnings;
+    this.containerMotm = containerMotm;
     this.scorecardContent = scorecardContent;
     this.tvMatchHeader = tvMatchHeader;
     this.tvResultBanner = tvResultBanner;
+    this.tvTossInfo = tvTossInfo;
   }
 
   @Override
@@ -96,6 +105,12 @@ public final class ActivityScorecardBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.containerMotm;
+      LinearLayout containerMotm = ViewBindings.findChildViewById(rootView, id);
+      if (containerMotm == null) {
+        break missingId;
+      }
+
       id = R.id.scorecardContent;
       LinearLayout scorecardContent = ViewBindings.findChildViewById(rootView, id);
       if (scorecardContent == null) {
@@ -114,8 +129,15 @@ public final class ActivityScorecardBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvTossInfo;
+      TextView tvTossInfo = ViewBindings.findChildViewById(rootView, id);
+      if (tvTossInfo == null) {
+        break missingId;
+      }
+
       return new ActivityScorecardBinding((LinearLayout) rootView, btnBack, btnShare,
-          containerInnings, scorecardContent, tvMatchHeader, tvResultBanner);
+          containerInnings, containerMotm, scorecardContent, tvMatchHeader, tvResultBanner,
+          tvTossInfo);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

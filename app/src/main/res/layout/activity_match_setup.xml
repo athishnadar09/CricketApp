@@ -367,6 +367,15 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/tvTossSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Tap Flip Coin for animated toss, or enter real toss below:"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+
             <RadioGroup
                 android:id="@+id/rgTossWinner"
                 android:layout_width="match_parent"

@@ -119,6 +119,9 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
   @NonNull
   public final TextView tvRosterSummary;
 
+  @NonNull
+  public final TextView tvTossSummary;
+
   private ActivityMatchSetupBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnAddCommon, @NonNull MaterialButton btnAddToA,
       @NonNull MaterialButton btnAddToB, @NonNull MaterialButton btnBack,
@@ -134,7 +137,7 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
       @NonNull MaterialSwitch swFreeHit, @NonNull MaterialSwitch swLastManBatting,
       @NonNull MaterialSwitch swNoBallRebowl, @NonNull MaterialSwitch swSixIsOut,
       @NonNull MaterialSwitch swStrikeOn1D, @NonNull MaterialSwitch swWideRebowl,
-      @NonNull TextView tvRosterSummary) {
+      @NonNull TextView tvRosterSummary, @NonNull TextView tvTossSummary) {
     this.rootView = rootView;
     this.btnAddCommon = btnAddCommon;
     this.btnAddToA = btnAddToA;
@@ -167,6 +170,7 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
     this.swStrikeOn1D = swStrikeOn1D;
     this.swWideRebowl = swWideRebowl;
     this.tvRosterSummary = tvRosterSummary;
+    this.tvTossSummary = tvTossSummary;
   }
 
   @Override
@@ -382,12 +386,18 @@ public final class ActivityMatchSetupBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvTossSummary;
+      TextView tvTossSummary = ViewBindings.findChildViewById(rootView, id);
+      if (tvTossSummary == null) {
+        break missingId;
+      }
+
       return new ActivityMatchSetupBinding((LinearLayout) rootView, btnAddCommon, btnAddToA,
           btnAddToB, btnBack, btnFlipCoin, btnStartMatch, containerPlayers, etBallsPerOver,
           etMaxOversPerBowler, etNoBallRuns, etOvers, etPlayerName, etTeamAName, etTeamBName,
           etWideRuns, rbBatFirst, rbBowlFirst, rbTossA, rbTossB, rgTossDecision, rgTossWinner,
           spBowler, spNonStriker, spStriker, swFreeHit, swLastManBatting, swNoBallRebowl,
-          swSixIsOut, swStrikeOn1D, swWideRebowl, tvRosterSummary);
+          swSixIsOut, swStrikeOn1D, swWideRebowl, tvRosterSummary, tvTossSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

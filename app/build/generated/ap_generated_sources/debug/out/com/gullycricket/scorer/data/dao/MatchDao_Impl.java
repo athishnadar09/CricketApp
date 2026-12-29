@@ -50,7 +50,7 @@ public final class MatchDao_Impl implements MatchDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `matches` (`id`,`teamAName`,`teamBName`,`totalOvers`,`ballsPerOver`,`maxOversPerBowler`,`tossWinnerTeam`,`tossDecision`,`status`,`winnerSummary`,`createdAt`,`completedAt`,`strikeChangesOn1D`,`wideRuns`,`wideRebowl`,`noBallRuns`,`noBallRebowl`,`freeHitEnabled`,`lastManBatting`,`sixIsOut`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `matches` (`id`,`teamAName`,`teamBName`,`totalOvers`,`ballsPerOver`,`maxOversPerBowler`,`tossWinnerTeam`,`tossDecision`,`tossCallerTeam`,`tossCall`,`tossCoinResult`,`status`,`winnerSummary`,`manOfTheMatchOverridePlayerId`,`createdAt`,`completedAt`,`strikeChangesOn1D`,`wideRuns`,`wideRebowl`,`noBallRuns`,`noBallRebowl`,`freeHitEnabled`,`lastManBatting`,`sixIsOut`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -80,43 +80,59 @@ public final class MatchDao_Impl implements MatchDao {
         } else {
           statement.bindString(8, entity.tossDecision);
         }
-        if (entity.status == null) {
+        if (entity.tossCallerTeam == null) {
           statement.bindNull(9);
         } else {
-          statement.bindString(9, entity.status);
+          statement.bindString(9, entity.tossCallerTeam);
         }
-        if (entity.winnerSummary == null) {
+        if (entity.tossCall == null) {
           statement.bindNull(10);
         } else {
-          statement.bindString(10, entity.winnerSummary);
+          statement.bindString(10, entity.tossCall);
         }
-        statement.bindLong(11, entity.createdAt);
-        statement.bindLong(12, entity.completedAt);
+        if (entity.tossCoinResult == null) {
+          statement.bindNull(11);
+        } else {
+          statement.bindString(11, entity.tossCoinResult);
+        }
+        if (entity.status == null) {
+          statement.bindNull(12);
+        } else {
+          statement.bindString(12, entity.status);
+        }
+        if (entity.winnerSummary == null) {
+          statement.bindNull(13);
+        } else {
+          statement.bindString(13, entity.winnerSummary);
+        }
+        statement.bindLong(14, entity.manOfTheMatchOverridePlayerId);
+        statement.bindLong(15, entity.createdAt);
+        statement.bindLong(16, entity.completedAt);
         final HouseRules _tmpHouseRules = entity.houseRules;
         if (_tmpHouseRules != null) {
           final int _tmp = _tmpHouseRules.strikeChangesOn1D ? 1 : 0;
-          statement.bindLong(13, _tmp);
-          statement.bindLong(14, _tmpHouseRules.wideRuns);
+          statement.bindLong(17, _tmp);
+          statement.bindLong(18, _tmpHouseRules.wideRuns);
           final int _tmp_1 = _tmpHouseRules.wideRebowl ? 1 : 0;
-          statement.bindLong(15, _tmp_1);
-          statement.bindLong(16, _tmpHouseRules.noBallRuns);
+          statement.bindLong(19, _tmp_1);
+          statement.bindLong(20, _tmpHouseRules.noBallRuns);
           final int _tmp_2 = _tmpHouseRules.noBallRebowl ? 1 : 0;
-          statement.bindLong(17, _tmp_2);
+          statement.bindLong(21, _tmp_2);
           final int _tmp_3 = _tmpHouseRules.freeHitEnabled ? 1 : 0;
-          statement.bindLong(18, _tmp_3);
+          statement.bindLong(22, _tmp_3);
           final int _tmp_4 = _tmpHouseRules.lastManBatting ? 1 : 0;
-          statement.bindLong(19, _tmp_4);
+          statement.bindLong(23, _tmp_4);
           final int _tmp_5 = _tmpHouseRules.sixIsOut ? 1 : 0;
-          statement.bindLong(20, _tmp_5);
+          statement.bindLong(24, _tmp_5);
         } else {
-          statement.bindNull(13);
-          statement.bindNull(14);
-          statement.bindNull(15);
-          statement.bindNull(16);
           statement.bindNull(17);
           statement.bindNull(18);
           statement.bindNull(19);
           statement.bindNull(20);
+          statement.bindNull(21);
+          statement.bindNull(22);
+          statement.bindNull(23);
+          statement.bindNull(24);
         }
       }
     };
@@ -159,7 +175,7 @@ public final class MatchDao_Impl implements MatchDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `matches` SET `id` = ?,`teamAName` = ?,`teamBName` = ?,`totalOvers` = ?,`ballsPerOver` = ?,`maxOversPerBowler` = ?,`tossWinnerTeam` = ?,`tossDecision` = ?,`status` = ?,`winnerSummary` = ?,`createdAt` = ?,`completedAt` = ?,`strikeChangesOn1D` = ?,`wideRuns` = ?,`wideRebowl` = ?,`noBallRuns` = ?,`noBallRebowl` = ?,`freeHitEnabled` = ?,`lastManBatting` = ?,`sixIsOut` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `matches` SET `id` = ?,`teamAName` = ?,`teamBName` = ?,`totalOvers` = ?,`ballsPerOver` = ?,`maxOversPerBowler` = ?,`tossWinnerTeam` = ?,`tossDecision` = ?,`tossCallerTeam` = ?,`tossCall` = ?,`tossCoinResult` = ?,`status` = ?,`winnerSummary` = ?,`manOfTheMatchOverridePlayerId` = ?,`createdAt` = ?,`completedAt` = ?,`strikeChangesOn1D` = ?,`wideRuns` = ?,`wideRebowl` = ?,`noBallRuns` = ?,`noBallRebowl` = ?,`freeHitEnabled` = ?,`lastManBatting` = ?,`sixIsOut` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -189,45 +205,61 @@ public final class MatchDao_Impl implements MatchDao {
         } else {
           statement.bindString(8, entity.tossDecision);
         }
-        if (entity.status == null) {
+        if (entity.tossCallerTeam == null) {
           statement.bindNull(9);
         } else {
-          statement.bindString(9, entity.status);
+          statement.bindString(9, entity.tossCallerTeam);
         }
-        if (entity.winnerSummary == null) {
+        if (entity.tossCall == null) {
           statement.bindNull(10);
         } else {
-          statement.bindString(10, entity.winnerSummary);
+          statement.bindString(10, entity.tossCall);
         }
-        statement.bindLong(11, entity.createdAt);
-        statement.bindLong(12, entity.completedAt);
+        if (entity.tossCoinResult == null) {
+          statement.bindNull(11);
+        } else {
+          statement.bindString(11, entity.tossCoinResult);
+        }
+        if (entity.status == null) {
+          statement.bindNull(12);
+        } else {
+          statement.bindString(12, entity.status);
+        }
+        if (entity.winnerSummary == null) {
+          statement.bindNull(13);
+        } else {
+          statement.bindString(13, entity.winnerSummary);
+        }
+        statement.bindLong(14, entity.manOfTheMatchOverridePlayerId);
+        statement.bindLong(15, entity.createdAt);
+        statement.bindLong(16, entity.completedAt);
         final HouseRules _tmpHouseRules = entity.houseRules;
         if (_tmpHouseRules != null) {
           final int _tmp = _tmpHouseRules.strikeChangesOn1D ? 1 : 0;
-          statement.bindLong(13, _tmp);
-          statement.bindLong(14, _tmpHouseRules.wideRuns);
+          statement.bindLong(17, _tmp);
+          statement.bindLong(18, _tmpHouseRules.wideRuns);
           final int _tmp_1 = _tmpHouseRules.wideRebowl ? 1 : 0;
-          statement.bindLong(15, _tmp_1);
-          statement.bindLong(16, _tmpHouseRules.noBallRuns);
+          statement.bindLong(19, _tmp_1);
+          statement.bindLong(20, _tmpHouseRules.noBallRuns);
           final int _tmp_2 = _tmpHouseRules.noBallRebowl ? 1 : 0;
-          statement.bindLong(17, _tmp_2);
+          statement.bindLong(21, _tmp_2);
           final int _tmp_3 = _tmpHouseRules.freeHitEnabled ? 1 : 0;
-          statement.bindLong(18, _tmp_3);
+          statement.bindLong(22, _tmp_3);
           final int _tmp_4 = _tmpHouseRules.lastManBatting ? 1 : 0;
-          statement.bindLong(19, _tmp_4);
+          statement.bindLong(23, _tmp_4);
           final int _tmp_5 = _tmpHouseRules.sixIsOut ? 1 : 0;
-          statement.bindLong(20, _tmp_5);
+          statement.bindLong(24, _tmp_5);
         } else {
-          statement.bindNull(13);
-          statement.bindNull(14);
-          statement.bindNull(15);
-          statement.bindNull(16);
           statement.bindNull(17);
           statement.bindNull(18);
           statement.bindNull(19);
           statement.bindNull(20);
+          statement.bindNull(21);
+          statement.bindNull(22);
+          statement.bindNull(23);
+          statement.bindNull(24);
         }
-        statement.bindLong(21, entity.id);
+        statement.bindLong(25, entity.id);
       }
     };
     this.__updateAdapterOfMatchPlayerEntity = new EntityDeletionOrUpdateAdapter<MatchPlayerEntity>(__db) {
@@ -362,8 +394,12 @@ public final class MatchDao_Impl implements MatchDao {
           final int _cursorIndexOfMaxOversPerBowler = CursorUtil.getColumnIndexOrThrow(_cursor, "maxOversPerBowler");
           final int _cursorIndexOfTossWinnerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossWinnerTeam");
           final int _cursorIndexOfTossDecision = CursorUtil.getColumnIndexOrThrow(_cursor, "tossDecision");
+          final int _cursorIndexOfTossCallerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCallerTeam");
+          final int _cursorIndexOfTossCall = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCall");
+          final int _cursorIndexOfTossCoinResult = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCoinResult");
           final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
           final int _cursorIndexOfWinnerSummary = CursorUtil.getColumnIndexOrThrow(_cursor, "winnerSummary");
+          final int _cursorIndexOfManOfTheMatchOverridePlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "manOfTheMatchOverridePlayerId");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
           final int _cursorIndexOfCompletedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "completedAt");
           final int _cursorIndexOfStrikeChangesOn1D = CursorUtil.getColumnIndexOrThrow(_cursor, "strikeChangesOn1D");
@@ -428,6 +464,21 @@ public final class MatchDao_Impl implements MatchDao {
             } else {
               _item.tossDecision = _cursor.getString(_cursorIndexOfTossDecision);
             }
+            if (_cursor.isNull(_cursorIndexOfTossCallerTeam)) {
+              _item.tossCallerTeam = null;
+            } else {
+              _item.tossCallerTeam = _cursor.getString(_cursorIndexOfTossCallerTeam);
+            }
+            if (_cursor.isNull(_cursorIndexOfTossCall)) {
+              _item.tossCall = null;
+            } else {
+              _item.tossCall = _cursor.getString(_cursorIndexOfTossCall);
+            }
+            if (_cursor.isNull(_cursorIndexOfTossCoinResult)) {
+              _item.tossCoinResult = null;
+            } else {
+              _item.tossCoinResult = _cursor.getString(_cursorIndexOfTossCoinResult);
+            }
             if (_cursor.isNull(_cursorIndexOfStatus)) {
               _item.status = null;
             } else {
@@ -438,6 +489,7 @@ public final class MatchDao_Impl implements MatchDao {
             } else {
               _item.winnerSummary = _cursor.getString(_cursorIndexOfWinnerSummary);
             }
+            _item.manOfTheMatchOverridePlayerId = _cursor.getLong(_cursorIndexOfManOfTheMatchOverridePlayerId);
             _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
             _item.completedAt = _cursor.getLong(_cursorIndexOfCompletedAt);
             _item.houseRules = _tmpHouseRules;
@@ -471,8 +523,12 @@ public final class MatchDao_Impl implements MatchDao {
       final int _cursorIndexOfMaxOversPerBowler = CursorUtil.getColumnIndexOrThrow(_cursor, "maxOversPerBowler");
       final int _cursorIndexOfTossWinnerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossWinnerTeam");
       final int _cursorIndexOfTossDecision = CursorUtil.getColumnIndexOrThrow(_cursor, "tossDecision");
+      final int _cursorIndexOfTossCallerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCallerTeam");
+      final int _cursorIndexOfTossCall = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCall");
+      final int _cursorIndexOfTossCoinResult = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCoinResult");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfWinnerSummary = CursorUtil.getColumnIndexOrThrow(_cursor, "winnerSummary");
+      final int _cursorIndexOfManOfTheMatchOverridePlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "manOfTheMatchOverridePlayerId");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfCompletedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "completedAt");
       final int _cursorIndexOfStrikeChangesOn1D = CursorUtil.getColumnIndexOrThrow(_cursor, "strikeChangesOn1D");
@@ -537,6 +593,21 @@ public final class MatchDao_Impl implements MatchDao {
         } else {
           _item.tossDecision = _cursor.getString(_cursorIndexOfTossDecision);
         }
+        if (_cursor.isNull(_cursorIndexOfTossCallerTeam)) {
+          _item.tossCallerTeam = null;
+        } else {
+          _item.tossCallerTeam = _cursor.getString(_cursorIndexOfTossCallerTeam);
+        }
+        if (_cursor.isNull(_cursorIndexOfTossCall)) {
+          _item.tossCall = null;
+        } else {
+          _item.tossCall = _cursor.getString(_cursorIndexOfTossCall);
+        }
+        if (_cursor.isNull(_cursorIndexOfTossCoinResult)) {
+          _item.tossCoinResult = null;
+        } else {
+          _item.tossCoinResult = _cursor.getString(_cursorIndexOfTossCoinResult);
+        }
         if (_cursor.isNull(_cursorIndexOfStatus)) {
           _item.status = null;
         } else {
@@ -547,6 +618,7 @@ public final class MatchDao_Impl implements MatchDao {
         } else {
           _item.winnerSummary = _cursor.getString(_cursorIndexOfWinnerSummary);
         }
+        _item.manOfTheMatchOverridePlayerId = _cursor.getLong(_cursorIndexOfManOfTheMatchOverridePlayerId);
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.completedAt = _cursor.getLong(_cursorIndexOfCompletedAt);
         _item.houseRules = _tmpHouseRules;
@@ -579,8 +651,12 @@ public final class MatchDao_Impl implements MatchDao {
           final int _cursorIndexOfMaxOversPerBowler = CursorUtil.getColumnIndexOrThrow(_cursor, "maxOversPerBowler");
           final int _cursorIndexOfTossWinnerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossWinnerTeam");
           final int _cursorIndexOfTossDecision = CursorUtil.getColumnIndexOrThrow(_cursor, "tossDecision");
+          final int _cursorIndexOfTossCallerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCallerTeam");
+          final int _cursorIndexOfTossCall = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCall");
+          final int _cursorIndexOfTossCoinResult = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCoinResult");
           final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
           final int _cursorIndexOfWinnerSummary = CursorUtil.getColumnIndexOrThrow(_cursor, "winnerSummary");
+          final int _cursorIndexOfManOfTheMatchOverridePlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "manOfTheMatchOverridePlayerId");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
           final int _cursorIndexOfCompletedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "completedAt");
           final int _cursorIndexOfStrikeChangesOn1D = CursorUtil.getColumnIndexOrThrow(_cursor, "strikeChangesOn1D");
@@ -644,6 +720,21 @@ public final class MatchDao_Impl implements MatchDao {
             } else {
               _result.tossDecision = _cursor.getString(_cursorIndexOfTossDecision);
             }
+            if (_cursor.isNull(_cursorIndexOfTossCallerTeam)) {
+              _result.tossCallerTeam = null;
+            } else {
+              _result.tossCallerTeam = _cursor.getString(_cursorIndexOfTossCallerTeam);
+            }
+            if (_cursor.isNull(_cursorIndexOfTossCall)) {
+              _result.tossCall = null;
+            } else {
+              _result.tossCall = _cursor.getString(_cursorIndexOfTossCall);
+            }
+            if (_cursor.isNull(_cursorIndexOfTossCoinResult)) {
+              _result.tossCoinResult = null;
+            } else {
+              _result.tossCoinResult = _cursor.getString(_cursorIndexOfTossCoinResult);
+            }
             if (_cursor.isNull(_cursorIndexOfStatus)) {
               _result.status = null;
             } else {
@@ -654,6 +745,7 @@ public final class MatchDao_Impl implements MatchDao {
             } else {
               _result.winnerSummary = _cursor.getString(_cursorIndexOfWinnerSummary);
             }
+            _result.manOfTheMatchOverridePlayerId = _cursor.getLong(_cursorIndexOfManOfTheMatchOverridePlayerId);
             _result.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
             _result.completedAt = _cursor.getLong(_cursorIndexOfCompletedAt);
             _result.houseRules = _tmpHouseRules;
@@ -690,8 +782,12 @@ public final class MatchDao_Impl implements MatchDao {
       final int _cursorIndexOfMaxOversPerBowler = CursorUtil.getColumnIndexOrThrow(_cursor, "maxOversPerBowler");
       final int _cursorIndexOfTossWinnerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossWinnerTeam");
       final int _cursorIndexOfTossDecision = CursorUtil.getColumnIndexOrThrow(_cursor, "tossDecision");
+      final int _cursorIndexOfTossCallerTeam = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCallerTeam");
+      final int _cursorIndexOfTossCall = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCall");
+      final int _cursorIndexOfTossCoinResult = CursorUtil.getColumnIndexOrThrow(_cursor, "tossCoinResult");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfWinnerSummary = CursorUtil.getColumnIndexOrThrow(_cursor, "winnerSummary");
+      final int _cursorIndexOfManOfTheMatchOverridePlayerId = CursorUtil.getColumnIndexOrThrow(_cursor, "manOfTheMatchOverridePlayerId");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfCompletedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "completedAt");
       final int _cursorIndexOfStrikeChangesOn1D = CursorUtil.getColumnIndexOrThrow(_cursor, "strikeChangesOn1D");
@@ -755,6 +851,21 @@ public final class MatchDao_Impl implements MatchDao {
         } else {
           _result.tossDecision = _cursor.getString(_cursorIndexOfTossDecision);
         }
+        if (_cursor.isNull(_cursorIndexOfTossCallerTeam)) {
+          _result.tossCallerTeam = null;
+        } else {
+          _result.tossCallerTeam = _cursor.getString(_cursorIndexOfTossCallerTeam);
+        }
+        if (_cursor.isNull(_cursorIndexOfTossCall)) {
+          _result.tossCall = null;
+        } else {
+          _result.tossCall = _cursor.getString(_cursorIndexOfTossCall);
+        }
+        if (_cursor.isNull(_cursorIndexOfTossCoinResult)) {
+          _result.tossCoinResult = null;
+        } else {
+          _result.tossCoinResult = _cursor.getString(_cursorIndexOfTossCoinResult);
+        }
         if (_cursor.isNull(_cursorIndexOfStatus)) {
           _result.status = null;
         } else {
@@ -765,6 +876,7 @@ public final class MatchDao_Impl implements MatchDao {
         } else {
           _result.winnerSummary = _cursor.getString(_cursorIndexOfWinnerSummary);
         }
+        _result.manOfTheMatchOverridePlayerId = _cursor.getLong(_cursorIndexOfManOfTheMatchOverridePlayerId);
         _result.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _result.completedAt = _cursor.getLong(_cursorIndexOfCompletedAt);
         _result.houseRules = _tmpHouseRules;

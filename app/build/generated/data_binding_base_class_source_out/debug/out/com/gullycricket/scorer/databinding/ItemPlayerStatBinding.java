@@ -26,13 +26,18 @@ public final class ItemPlayerStatBinding implements ViewBinding {
   public final TextView tvBowlingLine;
 
   @NonNull
+  public final TextView tvMotmAwards;
+
+  @NonNull
   public final TextView tvPlayerName;
 
   private ItemPlayerStatBinding(@NonNull MaterialCardView rootView, @NonNull TextView tvBattingLine,
-      @NonNull TextView tvBowlingLine, @NonNull TextView tvPlayerName) {
+      @NonNull TextView tvBowlingLine, @NonNull TextView tvMotmAwards,
+      @NonNull TextView tvPlayerName) {
     this.rootView = rootView;
     this.tvBattingLine = tvBattingLine;
     this.tvBowlingLine = tvBowlingLine;
+    this.tvMotmAwards = tvMotmAwards;
     this.tvPlayerName = tvPlayerName;
   }
 
@@ -75,6 +80,12 @@ public final class ItemPlayerStatBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvMotmAwards;
+      TextView tvMotmAwards = ViewBindings.findChildViewById(rootView, id);
+      if (tvMotmAwards == null) {
+        break missingId;
+      }
+
       id = R.id.tvPlayerName;
       TextView tvPlayerName = ViewBindings.findChildViewById(rootView, id);
       if (tvPlayerName == null) {
@@ -82,7 +93,7 @@ public final class ItemPlayerStatBinding implements ViewBinding {
       }
 
       return new ItemPlayerStatBinding((MaterialCardView) rootView, tvBattingLine, tvBowlingLine,
-          tvPlayerName);
+          tvMotmAwards, tvPlayerName);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

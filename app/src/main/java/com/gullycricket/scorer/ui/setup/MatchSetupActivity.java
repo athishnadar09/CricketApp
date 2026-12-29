@@ -24,7 +24,6 @@ import com.gullycricket.scorer.ui.scoring.ScoringActivity;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class MatchSetupActivity extends AppCompatActivity {
 
@@ -43,6 +42,10 @@ public class MatchSetupActivity extends AppCompatActivity {
     private final List<DraftPlayer> roster = new ArrayList<>();
     private final List<DraftPlayer> battingCandidates = new ArrayList<>();
     private final List<DraftPlayer> bowlingCandidates = new ArrayList<>();
+    private String tossCallerTeam = "";
+    private String tossCall = "";
+    private String tossCoinResult = "";
+    private boolean applyingTossDialogResult = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,17 +61,70 @@ public class MatchSetupActivity extends AppCompatActivity {
         binding.btnAddToB.setOnClickListener(v -> addDraftPlayer(MatchPlayerEntity.SIDE_B));
         binding.btnAddCommon.setOnClickListener(v -> addDraftPlayer(MatchPlayerEntity.SIDE_COMMON));
 
-        binding.btnFlipCoin.setOnClickListener(v -> {
-            boolean teamAWins = new Random().nextBoolean();
-            binding.rbTossA.setChecked(teamAWins);
-            binding.rbTossB.setChecked(!teamAWins);
-            String winnerName = teamAWins ? getTeamAName() : getTeamBName();
-            Toast.makeText(this, winnerName + " won the toss!", Toast.LENGTH_SHORT).show();
+        binding.btnFlipCoin.setOnClickListener(v -> CoinTossDialog.show(
+                this,
+                getTeamAName(),
+                getTeamBName(),
+                new CoinTossDialog.OnTossCompleteListener() {
+                    @Override
+                    public void onTossComplete(String callerTeam,
+                                               String call,
+                                               String coinResult,
+                                               String winnerTeam,
+                                               String decision) {
+                        applyingTossDialogResult = true;
+                        tossCallerTeam = callerTeam;
+                        tossCall = call;
+                        tossCoinResult = coinResult;
+
+                        boolean aWon = MatchEntity.TEAM_A.equals(winnerTeam);
+                        binding.rbTossA.setChecked(aWon);
+                        binding.rbTossB.setChecked(!aWon);
+
+                        boolean batFirst = MatchEntity.DECISION_BAT.equals(decision);
+                        binding.rbBatFirst.setChecked(batFirst);
+                        binding.rbBowlFirst.setChecked(!batFirst);
+                        applyingTossDialogResult = false;
+
+                        String winnerName = aWon ? getTeamAName() : getTeamBName();
+                        String callerName = MatchEntity.TEAM_A.equals(callerTeam) ? getTeamAName() : getTeamBName();
+                        String prettyCall = "HEADS".equals(call) ? "Heads" : "Tails";
+                        String prettyResult = "HEADS".equals(coinResult) ? "Heads" : "Tails";
+                        String prettyDecision = batFirst ? "bat" : "bowl";
+                        binding.tvTossSummary.setText(callerName + " called " + prettyCall
+                                + " • Landed " + prettyResult
+                                + " • " + winnerName + " chose to " + prettyDecision);
+                        binding.tvTossSummary.setTextColor(getColor(R.color.accent_primary));
+                        refreshOpeningSpinners();
+                    }
+
+                    @Override
+                    public void onSkipManual() {
+                        tossCallerTeam = "";
+                        tossCall = "";
+                        tossCoinResult = "";
+                        binding.tvTossSummary.setText("Manual entry: select real coin toss winner & decision below");
+                        binding.tvTossSummary.setTextColor(getColor(R.color.text_secondary));
+                    }
+                }
+        ));
+
+        binding.rgTossWinner.setOnCheckedChangeListener((g, id) -> {
+            if (!applyingTossDialogResult) {
+                tossCallerTeam = "";
+                tossCall = "";
+                tossCoinResult = "";
+            }
             refreshOpeningSpinners();
         });
-
-        binding.rgTossWinner.setOnCheckedChangeListener((g, id) -> refreshOpeningSpinners());
-        binding.rgTossDecision.setOnCheckedChangeListener((g, id) -> refreshOpeningSpinners());
+        binding.rgTossDecision.setOnCheckedChangeListener((g, id) -> {
+            if (!applyingTossDialogResult) {
+                tossCallerTeam = "";
+                tossCall = "";
+                tossCoinResult = "";
+            }
+            refreshOpeningSpinners();
+        });
 
         binding.btnStartMatch.setOnClickListener(v -> startMatch());
 
@@ -248,6 +304,9 @@ public class MatchSetupActivity extends AppCompatActivity {
         match.maxOversPerBowler = parseIntOrDefault(textOf(binding.etMaxOversPerBowler), 2, 0);
         match.tossWinnerTeam = binding.rbTossA.isChecked() ? MatchEntity.TEAM_A : MatchEntity.TEAM_B;
         match.tossDecision = binding.rbBatFirst.isChecked() ? MatchEntity.DECISION_BAT : MatchEntity.DECISION_BOWL;
+        match.tossCallerTeam = tossCallerTeam;
+        match.tossCall = tossCall;
+        match.tossCoinResult = tossCoinResult;
         match.status = MatchEntity.STATUS_IN_PROGRESS;
         match.createdAt = System.currentTimeMillis();
 

@@ -21,6 +21,7 @@ import com.gullycricket.scorer.databinding.ActivityPlayerStatsBinding;
 import com.gullycricket.scorer.scoring.BatterStats;
 import com.gullycricket.scorer.scoring.BowlerStats;
 import com.gullycricket.scorer.scoring.InningsState;
+import com.gullycricket.scorer.scoring.ManOfTheMatchCalculator;
 import com.gullycricket.scorer.scoring.MatchStateEngine;
 
 import java.util.ArrayList;
@@ -42,6 +43,7 @@ public class PlayerStatsActivity extends AppCompatActivity {
         int wickets;
         int ballsBowled;
         int runsConceded;
+        int motmAwards;
 
         CareerStat(long playerId, String name) {
             this.playerId = playerId;
@@ -78,8 +80,11 @@ public class PlayerStatsActivity extends AppCompatActivity {
             for (MatchEntity m : matches) {
                 List<MatchPlayerWithDetails> players = repository.getMatchDao().getMatchPlayersSync(m.id);
                 List<InningsEntity> inningsList = repository.getInningsDao().getInningsForMatchSync(m.id);
+                Map<Long, List<BallEventEntity>> eventsByInnings = new HashMap<>();
+
                 for (InningsEntity inn : inningsList) {
                     List<BallEventEntity> events = repository.getBallEventDao().getEventsForInningsSync(inn.id);
+                    eventsByInnings.put(inn.id, events);
                     InningsState state = MatchStateEngine.replay(m, inn, players, events);
 
                     for (BatterStats bs : state.battingOrder) {
@@ -96,6 +101,18 @@ public class PlayerStatsActivity extends AppCompatActivity {
                         cs.wickets += bws.wickets;
                         cs.ballsBowled += bws.legalBallsBowled;
                         cs.runsConceded += bws.runsConceded;
+                    }
+                }
+
+                // Count Man of the Match awards for completed matches
+                if (MatchEntity.STATUS_COMPLETED.equals(m.status) && !players.isEmpty()) {
+                    List<ManOfTheMatchCalculator.PlayerScore> ranked =
+                            ManOfTheMatchCalculator.calculate(m, players, inningsList, eventsByInnings);
+                    ManOfTheMatchCalculator.PlayerScore winner = ManOfTheMatchCalculator.resolveWinner(m, ranked);
+                    if (winner != null && (winner.totalPoints > 0 || m.manOfTheMatchOverridePlayerId > 0)) {
+                        CareerStat cs = map.computeIfAbsent(
+                                winner.playerId, k -> new CareerStat(winner.playerId, winner.playerName));
+                        cs.motmAwards++;
                     }
                 }
             }
@@ -124,6 +141,12 @@ public class PlayerStatsActivity extends AppCompatActivity {
         public void onBindViewHolder(@NonNull VH h, int position) {
             CareerStat s = statsList.get(position);
             h.tvName.setText(s.name);
+            if (s.motmAwards > 0) {
+                h.tvMotmAwards.setVisibility(View.VISIBLE);
+                h.tvMotmAwards.setText("MOM: " + s.motmAwards);
+            } else {
+                h.tvMotmAwards.setVisibility(View.GONE);
+            }
             double sr = s.ballsFaced == 0 ? 0.0 : (s.runs * 100.0) / s.ballsFaced;
             h.tvBat.setText(String.format(Locale.US,
                     "Bat: %d runs (%db) • SR %.1f • 4s: %d • 6s: %d",
@@ -142,13 +165,14 @@ public class PlayerStatsActivity extends AppCompatActivity {
         }
 
         class VH extends RecyclerView.ViewHolder {
-            TextView tvName, tvBat, tvBowl;
+            TextView tvName, tvBat, tvBowl, tvMotmAwards;
 
             VH(View v) {
                 super(v);
                 tvName = v.findViewById(R.id.tvPlayerName);
                 tvBat = v.findViewById(R.id.tvBattingLine);
                 tvBowl = v.findViewById(R.id.tvBowlingLine);
+                tvMotmAwards = v.findViewById(R.id.tvMotmAwards);
             }
         }
     }

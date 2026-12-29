@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-29T14:44:13.939Z" hostname="ATHISH" time="0.021">
+  <properties/>
+  <testcase name="testOverrideWinner" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.005"/>
+  <testcase name="testBattingBowlingFieldingAndWinningBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.007"/>
+  <testcase name="testCommonPlayerCombinedWithNoWinningBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.001"/>
+  <testcase name="testThreeWicketBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

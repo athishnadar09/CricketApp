@@ -1,0 +1,237 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.gullycricket.scorer" >
+4
+5    <uses-sdk
+5-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:5:5-7:41
+6        android:minSdkVersion="24"
+6-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:6:9-35
+7        android:targetSdkVersion="34" />
+7-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:7:9-38
+8
+9    <uses-permission android:name="android.permission.REORDER_TASKS" />
+9-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:24:5-72
+9-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:24:22-69
+10
+11    <permission
+11-->[androidx.core:core:1.9.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8abf689701de42382d010fb69bae28a4\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+12        android:name="com.gullycricket.scorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+12-->[androidx.core:core:1.9.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8abf689701de42382d010fb69bae28a4\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+13        android:protectionLevel="signature" />
+13-->[androidx.core:core:1.9.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8abf689701de42382d010fb69bae28a4\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+14
+15    <uses-permission android:name="com.gullycricket.scorer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+15-->[androidx.core:core:1.9.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8abf689701de42382d010fb69bae28a4\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+15-->[androidx.core:core:1.9.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8abf689701de42382d010fb69bae28a4\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+16
+17    <application
+17-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:9:5-51:19
+18        android:name="com.gullycricket.scorer.GullyCricketApp"
+18-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:10:9-63
+19        android:allowBackup="true"
+19-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:11:9-35
+20        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+20-->[androidx.core:core:1.9.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8abf689701de42382d010fb69bae28a4\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+21        android:debuggable="true"
+22        android:icon="@mipmap/ic_launcher"
+22-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:12:9-43
+23        android:label="@string/app_name"
+23-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:13:9-41
+24        android:roundIcon="@mipmap/ic_launcher_round"
+24-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:14:9-54
+25        android:supportsRtl="true"
+25-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:15:9-35
+26        android:theme="@style/Theme.GullyCricket" >
+26-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:16:9-50
+27        <activity
+27-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:17:9-25:20
+28            android:name="com.gullycricket.scorer.ui.home.HomeActivity"
+28-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:18:13-72
+29            android:exported="true" >
+29-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:19:13-36
+30            <intent-filter>
+30-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:20:13-24:29
+31                <action android:name="android.intent.action.MAIN" />
+31-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:21:17-69
+31-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:21:25-66
+32
+33                <category android:name="android.intent.category.LAUNCHER" />
+33-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:17-77
+33-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:27-74
+34            </intent-filter>
+35        </activity>
+36        <activity
+36-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:26:9-28:40
+37            android:name="com.gullycricket.scorer.ui.setup.MatchSetupActivity"
+37-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:27:13-79
+38            android:exported="false" />
+38-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:28:13-37
+39        <activity
+39-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:29:9-31:40
+40            android:name="com.gullycricket.scorer.ui.scoring.ScoringActivity"
+40-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:30:13-78
+41            android:exported="false" />
+41-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:31:13-37
+42        <activity
+42-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:32:9-34:40
+43            android:name="com.gullycricket.scorer.ui.scorecard.ScorecardActivity"
+43-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:33:13-82
+44            android:exported="false" />
+44-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:34:13-37
+45        <activity
+45-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:35:9-37:40
+46            android:name="com.gullycricket.scorer.ui.history.HistoryActivity"
+46-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:36:13-78
+47            android:exported="false" />
+47-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:37:13-37
+48        <activity
+48-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:38:9-40:40
+49            android:name="com.gullycricket.scorer.ui.stats.PlayerStatsActivity"
+49-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:39:13-80
+50            android:exported="false" />
+50-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:40:13-37
+51
+52        <provider
+52-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:42:9-50:20
+53            android:name="androidx.core.content.FileProvider"
+53-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:43:13-62
+54            android:authorities="com.gullycricket.scorer.fileprovider"
+54-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:44:13-71
+55            android:exported="false"
+55-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:45:13-37
+56            android:grantUriPermissions="true" >
+56-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:46:13-47
+57            <meta-data
+57-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:47:13-49:54
+58                android:name="android.support.FILE_PROVIDER_PATHS"
+58-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:48:17-67
+59                android:resource="@xml/file_paths" />
+59-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:49:17-51
+60        </provider>
+61
+62        <service
+62-->[androidx.room:room-runtime:2.6.1] C:\Users\athis\.gradle\caches\9.6.0\transforms\5cc8932f384563d6b730cc1bc987a130\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+63            android:name="androidx.room.MultiInstanceInvalidationService"
+63-->[androidx.room:room-runtime:2.6.1] C:\Users\athis\.gradle\caches\9.6.0\transforms\5cc8932f384563d6b730cc1bc987a130\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+64            android:directBootAware="true"
+64-->[androidx.room:room-runtime:2.6.1] C:\Users\athis\.gradle\caches\9.6.0\transforms\5cc8932f384563d6b730cc1bc987a130\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+65            android:exported="false" />
+65-->[androidx.room:room-runtime:2.6.1] C:\Users\athis\.gradle\caches\9.6.0\transforms\5cc8932f384563d6b730cc1bc987a130\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+66
+67        <activity
+67-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:27:9-34:20
+68            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+68-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:28:13-99
+69            android:exported="true"
+69-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:29:13-36
+70            android:theme="@style/WhiteBackgroundTheme" >
+70-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:30:13-56
+71            <intent-filter android:priority="-100" >
+71-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
+71-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
+72                <category android:name="android.intent.category.LAUNCHER" />
+72-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:17-77
+72-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:27-74
+73            </intent-filter>
+74        </activity>
+75        <activity
+75-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:35:9-42:20
+76            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+76-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:36:13-95
+77            android:exported="true"
+77-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:37:13-36
+78            android:theme="@style/WhiteBackgroundTheme" >
+78-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:38:13-56
+79            <intent-filter android:priority="-100" >
+79-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
+79-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
+80                <category android:name="android.intent.category.LAUNCHER" />
+80-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:17-77
+80-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:27-74
+81            </intent-filter>
+82        </activity>
+83        <activity
+83-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:43:9-50:20
+84            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+84-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:44:13-103
+85            android:exported="true"
+85-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:45:13-36
+86            android:theme="@style/WhiteBackgroundDialogTheme" >
+86-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:46:13-62
+87            <intent-filter android:priority="-100" >
+87-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:31:13-33:29
+87-->[androidx.test:core:1.5.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\7e9557212c72eeea8bccfa80d0fbdf7f\transformed\core-1.5.0\AndroidManifest.xml:31:28-51
+88                <category android:name="android.intent.category.LAUNCHER" />
+88-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:17-77
+88-->C:\Projects\Cricket app\app\build\intermediates\tmp\manifest\test\debug\tempFile2ProcessTestManifest18281983449947918704.xml:23:27-74
+89            </intent-filter>
+90        </activity>
+91
+92        <provider
+92-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+93            android:name="androidx.startup.InitializationProvider"
+93-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+94            android:authorities="com.gullycricket.scorer.androidx-startup"
+94-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+95            android:exported="false" >
+95-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+96            <meta-data
+96-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+97                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+97-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+98                android:value="androidx.startup" />
+98-->[androidx.emoji2:emoji2:1.2.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\3cfb3d13deb011e9af0609130a6618c4\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+99            <meta-data
+99-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8e43dac5dd7673a9f830f350eca1b303\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+100                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+100-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8e43dac5dd7673a9f830f350eca1b303\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+101                android:value="androidx.startup" />
+101-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8e43dac5dd7673a9f830f350eca1b303\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+102            <meta-data
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+103                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+104                android:value="androidx.startup" />
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+105        </provider>
+106
+107        <receiver
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+108            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+109            android:directBootAware="false"
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+110            android:enabled="true"
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+111            android:exported="true"
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+112            android:permission="android.permission.DUMP" >
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+113            <intent-filter>
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+114                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+115            </intent-filter>
+116            <intent-filter>
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+117                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+118            </intent-filter>
+119            <intent-filter>
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+120                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+121            </intent-filter>
+122            <intent-filter>
+122-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+123                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+123-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+123-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\athis\.gradle\caches\9.6.0\transforms\8b1e6a1625c5e8447320e04e9635ac21\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+124            </intent-filter>
+125        </receiver>
+126    </application>
+127
+128</manifest>

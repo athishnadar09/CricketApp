@@ -2,9 +2,12 @@ package com.gullycricket.scorer.data.db;
 
 import android.content.Context;
 
+import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.gullycricket.scorer.data.dao.BallEventDao;
 import com.gullycricket.scorer.data.dao.InningsDao;
@@ -24,11 +27,22 @@ import com.gullycricket.scorer.data.entity.PlayerEntity;
         InningsEntity.class,
         BallEventEntity.class
     },
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 public abstract class CricketDatabase extends RoomDatabase {
     private static volatile CricketDatabase INSTANCE;
+
+    private static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE ball_events ADD COLUMN fielderId INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE matches ADD COLUMN tossCallerTeam TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE matches ADD COLUMN tossCall TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE matches ADD COLUMN tossCoinResult TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE matches ADD COLUMN manOfTheMatchOverridePlayerId INTEGER NOT NULL DEFAULT 0");
+        }
+    };
 
     public abstract PlayerDao playerDao();
     public abstract MatchDao matchDao();
@@ -44,6 +58,7 @@ public abstract class CricketDatabase extends RoomDatabase {
                             CricketDatabase.class,
                             "gully_cricket_db"
                         )
+                        .addMigrations(MIGRATION_1_2)
                         .fallbackToDestructiveMigration()
                         .build();
                 }
