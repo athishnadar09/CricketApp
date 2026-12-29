@@ -51,87 +51,127 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Broadcast Live Header (Stays at Top) -->
+    <!-- BIG PRO BROADCAST LIVE SCOREBOARD HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_header_gradient"
         android:orientation="vertical"
         android:paddingHorizontal="16dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="12dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
-        <!-- Score & Overs Row -->
+        <!-- Opponent / Match State Line (Shows opponent's score if 2nd Innings) -->
+        <TextView
+            android:id="@+id/tvOpponentScoreLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:paddingVertical="4dp"
+            android:textColor="#94A3B8"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="1st Innings: SUPER KINGS 109/10 (19.4 ov)" />
+
+        <!-- Main Giant Score & Overs Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
+            android:gravity="center"
             android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <!-- Team Badge Initials -->
+            <TextView
+                android:id="@+id/tvBattingTeamBadge"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_team_badge"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="SK" />
 
-                <TextView
-                    android:id="@+id/tvScore"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFeatureSettings="tnum"
-                    android:textColor="#FFFFFF"
-                    android:textSize="32sp"
-                    android:textStyle="bold"
-                    tools:text="86/3" />
+            <!-- Giant Score Display -->
+            <TextView
+                android:id="@+id/tvScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:textColor="#FFFFFF"
+                android:textSize="58sp"
+                android:textStyle="bold"
+                tools:text="86/3" />
+
+            <!-- Overs Display -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:gravity="start"
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvOvers"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:fontFeatureSettings="tnum"
                     android:textColor="@color/broadcast_gold"
-                    android:textSize="18sp"
+                    android:textSize="28sp"
                     android:textStyle="bold"
                     tools:text="(7.2 ov)" />
+
+                <TextView
+                    android:id="@+id/tvCrr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="#E2E8F0"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="CRR 11.72" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Target / Chase Equation Banner -->
+        <LinearLayout
+            android:id="@+id/layoutTargetContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_equation_banner"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:visibility="gone">
 
             <TextView
-                android:id="@+id/tvCrr"
+                android:id="@+id/tvTargetInfo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFeatureSettings="tnum"
-                android:textColor="#E2E8F0"
-                android:textSize="13sp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                tools:text="CRR 11.72" />
+                tools:text="Target 110 • Need 24 runs from 16 balls • RRR 9.00" />
         </LinearLayout>
 
-        <!-- Target / Chase Info Equation -->
-        <TextView
-            android:id="@+id/tvTargetInfo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFeatureSettings="tnum"
-            android:textColor="@color/broadcast_gold"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:visibility="gone"
-            tools:text="Target 110 • Need 24 off 16b • RRR 9.00" />
-
-        <!-- Current Over Chips -->
+        <!-- Current Over Chips Timeline -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:scrollbars="none">
 
             <LinearLayout
                 android:id="@+id/containerOverChips"
                 android:layout_width="wrap_content"
-                android:layout_height="36dp"
+                android:layout_height="40dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal" />
         </HorizontalScrollView>
@@ -180,7 +220,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:textColor="@color/broadcast_gold"
-                            android:textSize="15sp"
+                            android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="* V. Kohli" />
 
@@ -190,7 +230,7 @@
                             android:layout_height="wrap_content"
                             android:fontFeatureSettings="tnum"
                             android:textColor="@color/text_primary"
-                            android:textSize="16sp"
+                            android:textSize="17sp"
                             android:textStyle="bold"
                             tools:text="42 (22)" />
                     </LinearLayout>
@@ -214,7 +254,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:textColor="@color/text_secondary"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             tools:text="R. Patidar" />
 
                         <TextView
@@ -223,7 +263,7 @@
                             android:layout_height="wrap_content"
                             android:fontFeatureSettings="tnum"
                             android:textColor="@color/text_secondary"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             tools:text="18 (11)" />
                     </LinearLayout>
 
@@ -246,7 +286,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:textColor="@color/text_primary"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             android:textStyle="bold"
                             tools:text="R. Jadeja" />
 
@@ -256,7 +296,7 @@
                             android:layout_height="wrap_content"
                             android:fontFeatureSettings="tnum"
                             android:textColor="@color/text_primary"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             android:textStyle="bold"
                             tools:text="1.2 - 0 - 14 - 1" />
                     </LinearLayout>
@@ -276,10 +316,17 @@
                     android:layout_height="44dp"
                     android:layout_marginEnd="3dp"
                     android:layout_weight="1"
-                    android:paddingHorizontal="4dp"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
                     android:text="⇄ Swap"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
                     app:strokeColor="@color/border_subtle" />
 
                 <com.google.android.material.button.MaterialButton
@@ -289,10 +336,17 @@
                     android:layout_height="44dp"
                     android:layout_marginHorizontal="3dp"
                     android:layout_weight="1"
-                    android:paddingHorizontal="4dp"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
                     android:text="Retire"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
                     app:strokeColor="@color/border_subtle" />
 
                 <com.google.android.material.button.MaterialButton
@@ -302,10 +356,17 @@
                     android:layout_height="44dp"
                     android:layout_marginHorizontal="3dp"
                     android:layout_weight="1"
-                    android:paddingHorizontal="4dp"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
                     android:text="Bowler"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
                     app:strokeColor="@color/border_subtle" />
 
                 <com.google.android.material.button.MaterialButton
@@ -315,10 +376,17 @@
                     android:layout_height="44dp"
                     android:layout_marginStart="3dp"
                     android:layout_weight="1"
-                    android:paddingHorizontal="4dp"
+                    android:paddingLeft="0dp"
+                    android:paddingRight="0dp"
                     android:text="+Player"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:insetLeft="0dp"
+                    android:insetRight="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
                     app:strokeColor="@color/border_subtle" />
             </LinearLayout>
 
@@ -450,39 +518,65 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnUndo"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginEnd="3dp"
                 android:layout_weight="1"
+                android:paddingLeft="0dp"
+                android:paddingRight="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
                 android:text="@string/undo"
                 android:textColor="@color/text_on_accent"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/accent_neutral"
-                app:cornerRadius="10dp" />
+                app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEditBalls"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginHorizontal="3dp"
                 android:layout_weight="1"
+                android:paddingLeft="0dp"
+                android:paddingRight="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
                 android:text="Edit Ball"
                 android:textColor="@color/text_on_accent"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/accent_neutral"
-                app:cornerRadius="10dp" />
+                app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnScorecard"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginStart="3dp"
-                android:layout_weight="1.2"
+                android:layout_weight="1"
+                android:paddingLeft="0dp"
+                android:paddingRight="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
                 android:text="Scorecard ▶"
                 android:textColor="#0F172A"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/broadcast_gold"
-                app:cornerRadius="10dp" />
+                app:cornerRadius="12dp" />
         </LinearLayout>
     </LinearLayout>
 

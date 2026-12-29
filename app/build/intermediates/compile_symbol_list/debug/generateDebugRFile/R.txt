@@ -121,6 +121,7 @@ int id layoutInningsContent 0x0
 int id layoutInningsHeader 0x0
 int id layoutNonStriker 0x0
 int id layoutOverHeader 0x0
+int id layoutTargetContainer 0x0
 int id layoutYetToBat 0x0
 int id legendTeam1Color 0x0
 int id legendTeam1Text 0x0
@@ -167,6 +168,7 @@ int id tvBatterRuns 0x0
 int id tvBatterSixes 0x0
 int id tvBatterSr 0x0
 int id tvBattingLine 0x0
+int id tvBattingTeamBadge 0x0
 int id tvBowlerEcon 0x0
 int id tvBowlerFigures 0x0
 int id tvBowlerMaidens 0x0
@@ -205,9 +207,9 @@ int id tvMotmAwards 0x0
 int id tvName 0x0
 int id tvNonStrikerName 0x0
 int id tvNonStrikerScore 0x0
+int id tvOpponentScoreLine 0x0
 int id tvOverHeaderSummary 0x0
 int id tvOvers 0x0
-int id tvOversMain 0x0
 int id tvPartnershipText 0x0
 int id tvPlayerName 0x0
 int id tvResumeTeams 0x0
@@ -215,7 +217,6 @@ int id tvRosterSummary 0x0
 int id tvRrrMain 0x0
 int id tvSavedName 0x0
 int id tvScore 0x0
-int id tvScoreMain 0x0
 int id tvStrikerName 0x0
 int id tvStrikerScore 0x0
 int id tvStyles 0x0
@@ -223,7 +224,11 @@ int id tvSummary 0x0
 int id tvTargetInfo 0x0
 int id tvTargetMain 0x0
 int id tvTeamABadge 0x0
+int id tvTeamAName 0x0
+int id tvTeamAScore 0x0
 int id tvTeamBBadge 0x0
+int id tvTeamBName 0x0
+int id tvTeamBScore 0x0
 int id tvTeamBadge 0x0
 int id tvTeams 0x0
 int id tvTossResult 0x0

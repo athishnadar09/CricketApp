@@ -134,10 +134,38 @@ public class ScorecardActivity extends AppCompatActivity {
         binding.tvMatchHeader.setText(String.format("%s vs %s", match.teamAName, match.teamBName));
         binding.tvTeamABadge.setText(getTeamInitials(match.teamAName));
         binding.tvTeamBBadge.setText(getTeamInitials(match.teamBName));
+        binding.tvTeamAName.setText(match.teamAName);
+        binding.tvTeamBName.setText(match.teamBName);
+
+        // Extract scores for Team A and Team B from innings list
+        ScorecardTabFragment.InningsDisplayData teamAInn = null;
+        ScorecardTabFragment.InningsDisplayData teamBInn = null;
+
+        if (innings != null) {
+            for (ScorecardTabFragment.InningsDisplayData inn : innings) {
+                if (match.teamAName.equalsIgnoreCase(inn.teamName)) {
+                    teamAInn = inn;
+                } else if (match.teamBName.equalsIgnoreCase(inn.teamName)) {
+                    teamBInn = inn;
+                }
+            }
+        }
+
+        if (teamAInn != null && teamAInn.state != null) {
+            binding.tvTeamAScore.setText(String.format(Locale.US, "%d/%d (%s ov)",
+                    teamAInn.state.totalRuns, teamAInn.state.wickets, teamAInn.state.getOversString()));
+        } else {
+            binding.tvTeamAScore.setText("Yet to bat");
+        }
+
+        if (teamBInn != null && teamBInn.state != null) {
+            binding.tvTeamBScore.setText(String.format(Locale.US, "%d/%d (%s ov)",
+                    teamBInn.state.totalRuns, teamBInn.state.wickets, teamBInn.state.getOversString()));
+        } else {
+            binding.tvTeamBScore.setText("Yet to bat");
+        }
 
         if (activeState == null) {
-            binding.tvScoreMain.setText("0/0");
-            binding.tvOversMain.setText("(0.0 ov)");
             binding.tvCrrMain.setText("CRR 0.00");
             binding.tvRrrMain.setVisibility(View.GONE);
             binding.tvTargetMain.setVisibility(View.GONE);
@@ -145,8 +173,6 @@ public class ScorecardActivity extends AppCompatActivity {
             return;
         }
 
-        binding.tvScoreMain.setText(String.format(Locale.US, "%d/%d", activeState.totalRuns, activeState.wickets));
-        binding.tvOversMain.setText(String.format(Locale.US, "(%s ov)", activeState.getOversString()));
         binding.tvCrrMain.setText(String.format(Locale.US, "CRR %.2f", activeState.getCurrentRunRate()));
 
         // Check if 2nd Innings is target chase

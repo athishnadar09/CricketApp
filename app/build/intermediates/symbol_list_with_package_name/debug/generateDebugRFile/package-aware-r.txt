@@ -122,6 +122,7 @@ id layoutInningsContent
 id layoutInningsHeader
 id layoutNonStriker
 id layoutOverHeader
+id layoutTargetContainer
 id layoutYetToBat
 id legendTeam1Color
 id legendTeam1Text
@@ -168,6 +169,7 @@ id tvBatterRuns
 id tvBatterSixes
 id tvBatterSr
 id tvBattingLine
+id tvBattingTeamBadge
 id tvBowlerEcon
 id tvBowlerFigures
 id tvBowlerMaidens
@@ -206,9 +208,9 @@ id tvMotmAwards
 id tvName
 id tvNonStrikerName
 id tvNonStrikerScore
+id tvOpponentScoreLine
 id tvOverHeaderSummary
 id tvOvers
-id tvOversMain
 id tvPartnershipText
 id tvPlayerName
 id tvResumeTeams
@@ -216,7 +218,6 @@ id tvRosterSummary
 id tvRrrMain
 id tvSavedName
 id tvScore
-id tvScoreMain
 id tvStrikerName
 id tvStrikerScore
 id tvStyles
@@ -224,7 +225,11 @@ id tvSummary
 id tvTargetInfo
 id tvTargetMain
 id tvTeamABadge
+id tvTeamAName
+id tvTeamAScore
 id tvTeamBBadge
+id tvTeamBName
+id tvTeamBScore
 id tvTeamBadge
 id tvTeams
 id tvTossResult

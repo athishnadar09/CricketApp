@@ -162,15 +162,28 @@ public class ScoringActivity extends AppCompatActivity {
 
         String battingTeamName = MatchEntity.TEAM_A.equals(activeInnings.battingTeam)
                 ? currentMatch.teamAName : currentMatch.teamBName;
-        String innLabel = activeInnings.inningsNumber == 1 ? "1st Inn" : "2nd Inn";
+        String bowlingTeamName = MatchEntity.TEAM_A.equals(activeInnings.battingTeam)
+                ? currentMatch.teamBName : currentMatch.teamAName;
+        String innLabel = activeInnings.inningsNumber == 1 ? "1st Innings" : "2nd Innings";
         binding.tvMatchTitle.setText(battingTeamName + " • " + innLabel);
+        binding.tvBattingTeamBadge.setText(getTeamInitials(battingTeamName));
 
         binding.tvScore.setText(currentState.totalRuns + "/" + currentState.wickets);
-        binding.tvOvers.setText(currentState.getOversString() + " / " + currentMatch.totalOvers + " ov");
+        binding.tvOvers.setText(String.format(Locale.US, "(%s ov)", currentState.getOversString()));
         binding.tvCrr.setText(String.format(Locale.US, "CRR %.2f", currentState.getCurrentRunRate()));
 
+        // Opponent score line (1st Innings summary when 2nd Innings is active)
+        if (activeInnings.inningsNumber == 2 && activeInnings.targetRuns > 0) {
+            int inn1Runs = activeInnings.targetRuns - 1;
+            binding.tvOpponentScoreLine.setVisibility(View.VISIBLE);
+            binding.tvOpponentScoreLine.setText(String.format(Locale.US,
+                    "1st Innings: %s %d (Target: %d)", bowlingTeamName, inn1Runs, activeInnings.targetRuns));
+        } else {
+            binding.tvOpponentScoreLine.setVisibility(View.GONE);
+        }
+
         if (activeInnings.targetRuns > 0) {
-            binding.tvTargetInfo.setVisibility(View.VISIBLE);
+            binding.layoutTargetContainer.setVisibility(View.VISIBLE);
             double rrr = currentState.getRequiredRunRate();
             String rrrStr = Double.isInfinite(rrr) ? "∞" : String.format(Locale.US, "%.2f", rrr);
             binding.tvTargetInfo.setText(String.format(Locale.US,
@@ -180,7 +193,7 @@ public class ScoringActivity extends AppCompatActivity {
                     currentState.getBallsRemaining(),
                     rrrStr));
         } else {
-            binding.tvTargetInfo.setVisibility(View.GONE);
+            binding.layoutTargetContainer.setVisibility(View.GONE);
         }
 
         binding.tvFreeHitBadge.setVisibility(currentState.isFreeHitNext ? View.VISIBLE : View.GONE);
@@ -805,5 +818,22 @@ public class ScoringActivity extends AppCompatActivity {
                     })
                     .show());
         });
+    }
+
+    private String getTeamInitials(String teamName) {
+        if (teamName == null || teamName.trim().isEmpty()) return "T";
+        String[] parts = teamName.trim().split("\\s+");
+        if (parts.length >= 2) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < Math.min(3, parts.length); i++) {
+                if (!parts[i].isEmpty()) {
+                    sb.append(Character.toUpperCase(parts[i].charAt(0)));
+                }
+            }
+            return sb.toString();
+        } else {
+            String s = parts[0].toUpperCase();
+            return s.length() <= 3 ? s : s.substring(0, 3);
+        }
     }
 }

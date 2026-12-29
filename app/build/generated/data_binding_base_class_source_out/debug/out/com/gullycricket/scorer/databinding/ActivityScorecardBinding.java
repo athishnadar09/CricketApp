@@ -47,13 +47,7 @@ public final class ActivityScorecardBinding implements ViewBinding {
   public final TextView tvMatchHeader;
 
   @NonNull
-  public final TextView tvOversMain;
-
-  @NonNull
   public final TextView tvRrrMain;
-
-  @NonNull
-  public final TextView tvScoreMain;
 
   @NonNull
   public final TextView tvTargetMain;
@@ -62,7 +56,19 @@ public final class ActivityScorecardBinding implements ViewBinding {
   public final TextView tvTeamABadge;
 
   @NonNull
+  public final TextView tvTeamAName;
+
+  @NonNull
+  public final TextView tvTeamAScore;
+
+  @NonNull
   public final TextView tvTeamBBadge;
+
+  @NonNull
+  public final TextView tvTeamBName;
+
+  @NonNull
+  public final TextView tvTeamBScore;
 
   @NonNull
   public final ViewPager2 viewPager;
@@ -71,9 +77,10 @@ public final class ActivityScorecardBinding implements ViewBinding {
       @NonNull MaterialButton btnShare, @NonNull LinearLayout layoutEquationBanner,
       @NonNull LinearLayout scorecardHeaderContainer, @NonNull TabLayout tabLayout,
       @NonNull TextView tvCrrMain, @NonNull TextView tvEquationText,
-      @NonNull TextView tvMatchHeader, @NonNull TextView tvOversMain, @NonNull TextView tvRrrMain,
-      @NonNull TextView tvScoreMain, @NonNull TextView tvTargetMain, @NonNull TextView tvTeamABadge,
-      @NonNull TextView tvTeamBBadge, @NonNull ViewPager2 viewPager) {
+      @NonNull TextView tvMatchHeader, @NonNull TextView tvRrrMain, @NonNull TextView tvTargetMain,
+      @NonNull TextView tvTeamABadge, @NonNull TextView tvTeamAName, @NonNull TextView tvTeamAScore,
+      @NonNull TextView tvTeamBBadge, @NonNull TextView tvTeamBName, @NonNull TextView tvTeamBScore,
+      @NonNull ViewPager2 viewPager) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnShare = btnShare;
@@ -83,12 +90,14 @@ public final class ActivityScorecardBinding implements ViewBinding {
     this.tvCrrMain = tvCrrMain;
     this.tvEquationText = tvEquationText;
     this.tvMatchHeader = tvMatchHeader;
-    this.tvOversMain = tvOversMain;
     this.tvRrrMain = tvRrrMain;
-    this.tvScoreMain = tvScoreMain;
     this.tvTargetMain = tvTargetMain;
     this.tvTeamABadge = tvTeamABadge;
+    this.tvTeamAName = tvTeamAName;
+    this.tvTeamAScore = tvTeamAScore;
     this.tvTeamBBadge = tvTeamBBadge;
+    this.tvTeamBName = tvTeamBName;
+    this.tvTeamBScore = tvTeamBScore;
     this.viewPager = viewPager;
   }
 
@@ -167,21 +176,9 @@ public final class ActivityScorecardBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tvOversMain;
-      TextView tvOversMain = ViewBindings.findChildViewById(rootView, id);
-      if (tvOversMain == null) {
-        break missingId;
-      }
-
       id = R.id.tvRrrMain;
       TextView tvRrrMain = ViewBindings.findChildViewById(rootView, id);
       if (tvRrrMain == null) {
-        break missingId;
-      }
-
-      id = R.id.tvScoreMain;
-      TextView tvScoreMain = ViewBindings.findChildViewById(rootView, id);
-      if (tvScoreMain == null) {
         break missingId;
       }
 
@@ -197,9 +194,33 @@ public final class ActivityScorecardBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvTeamAName;
+      TextView tvTeamAName = ViewBindings.findChildViewById(rootView, id);
+      if (tvTeamAName == null) {
+        break missingId;
+      }
+
+      id = R.id.tvTeamAScore;
+      TextView tvTeamAScore = ViewBindings.findChildViewById(rootView, id);
+      if (tvTeamAScore == null) {
+        break missingId;
+      }
+
       id = R.id.tvTeamBBadge;
       TextView tvTeamBBadge = ViewBindings.findChildViewById(rootView, id);
       if (tvTeamBBadge == null) {
+        break missingId;
+      }
+
+      id = R.id.tvTeamBName;
+      TextView tvTeamBName = ViewBindings.findChildViewById(rootView, id);
+      if (tvTeamBName == null) {
+        break missingId;
+      }
+
+      id = R.id.tvTeamBScore;
+      TextView tvTeamBScore = ViewBindings.findChildViewById(rootView, id);
+      if (tvTeamBScore == null) {
         break missingId;
       }
 
@@ -211,8 +232,8 @@ public final class ActivityScorecardBinding implements ViewBinding {
 
       return new ActivityScorecardBinding((LinearLayout) rootView, btnBack, btnShare,
           layoutEquationBanner, scorecardHeaderContainer, tabLayout, tvCrrMain, tvEquationText,
-          tvMatchHeader, tvOversMain, tvRrrMain, tvScoreMain, tvTargetMain, tvTeamABadge,
-          tvTeamBBadge, viewPager);
+          tvMatchHeader, tvRrrMain, tvTargetMain, tvTeamABadge, tvTeamAName, tvTeamAScore,
+          tvTeamBBadge, tvTeamBName, tvTeamBScore, viewPager);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
