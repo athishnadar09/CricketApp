@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-29T19:26:14.462Z" hostname="ATHISH" time="0.025">
+<testsuite name="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-31T07:11:06.811Z" hostname="ATHISH" time="0.02">
   <properties/>
-  <testcase name="testOverrideWinner" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.006"/>
-  <testcase name="testBattingBowlingFieldingAndWinningBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.006"/>
+  <testcase name="testOverrideWinner" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.004"/>
+  <testcase name="testBattingBowlingFieldingAndWinningBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.005"/>
   <testcase name="testCommonPlayerCombinedWithNoWinningBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.001"/>
-  <testcase name="testThreeWicketBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.003"/>
+  <testcase name="testThreeWicketBonus" classname="com.gullycricket.scorer.scoring.ManOfTheMatchCalculatorTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

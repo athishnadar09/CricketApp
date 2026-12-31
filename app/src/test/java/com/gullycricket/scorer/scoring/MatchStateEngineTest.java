@@ -266,4 +266,25 @@ public class MatchStateEngineTest {
         assertEquals(9, state.getBallsRemaining()); // 12 - 3 = 9 balls
         assertEquals(8.0, state.getRequiredRunRate(), 0.01); // 12 runs in 1.5 overs = 8.0
     }
+
+    @Test
+    public void testProjectedScoreAndWinPercentage() {
+        InningsEntity inn2 = new InningsEntity(1, 2, "B", "A", 5, 6, 1, 25);
+        List<BallEventEntity> events = new ArrayList<>();
+        events.add(delivery(1, 4, false, BallEventEntity.EXTRA_NONE, 0));
+        events.add(delivery(2, 6, false, BallEventEntity.EXTRA_NONE, 0));
+        events.add(delivery(3, 3, false, BallEventEntity.EXTRA_NONE, 0));
+
+        InningsState state = MatchStateEngine.replay(match, inn2, players, events);
+
+        // Projected score check (13 runs in 3 balls = 26 RPO -> remaining 9 balls at 26 RPO = 39 more runs -> proj 52)
+        assertEquals(52, state.getProjectedScoreAtCrr());
+        assertEquals(22, state.getProjectedScoreAtRpo(6.0));
+
+        // Win percentage check (Need 12 off 9 balls with 3 wickets remaining)
+        int batWin = state.getBattingWinPercentage();
+        int bowlWin = state.getBowlingWinPercentage();
+        assertEquals(100, batWin + bowlWin);
+        assertTrue(batWin >= 1 && batWin <= 99);
+    }
 }

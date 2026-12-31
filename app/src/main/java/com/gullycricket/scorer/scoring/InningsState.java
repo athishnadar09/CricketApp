@@ -122,9 +122,24 @@ public class InningsState {
 
         if (wicketsRem <= 0) return 0;
 
+        int bpo = ballsPerOver > 0 ? ballsPerOver : 6;
+        int ballsTotal = Math.max(1, totalOvers * bpo);
         double rrr = getRequiredRunRate();
-        double doableRpo = 3.5 + (wicketsRem * 0.65);
-        double z = (doableRpo - rrr) * 0.45 + (wicketsRem - 5) * 0.12;
+        double crr = getCurrentRunRate();
+
+        // Realistically doable RPO based on remaining wickets
+        double rpoCapacity = 2.0 + Math.pow(wicketsRem, 0.75) * 1.35;
+
+        // Momentum / CRR advantage
+        double crrAdvantage = 0.0;
+        if (legalBalls > 0 && crr > 0) {
+            crrAdvantage = Math.max(-1.5, Math.min(1.5, (crr - rrr) * 0.15));
+        }
+
+        // Overs progress scaling factor
+        double progressFactor = 0.6 + 0.4 * (1.0 - (double) ballsRem / ballsTotal);
+
+        double z = (rpoCapacity - rrr) * 0.40 * progressFactor + crrAdvantage;
         double prob = 1.0 / (1.0 + Math.exp(-z));
 
         int pct = (int) Math.round(prob * 100.0);
